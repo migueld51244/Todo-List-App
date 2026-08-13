@@ -4,7 +4,17 @@
   box-sizing: border-box;
 }
 
+body {
+  color: white;
+}
+
 .container {
+  background-color: rgb(12, 11, 11);
+  height: 100vh;
   display: grid;
   grid-template-columns: 1fr 3.5fr;
+}
+
+.sidebar {
+  border-right: 3px solid rgba(213, 28, 28, 0.765);
 }
