@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/migueld51244/Todo-List-App#readme",
   "devDependencies": {
+    "html-webpack-plugin": "^5.6.8",
     "webpack": "^5.109.2",
     "webpack-cli": "^7.2.2"
   }
