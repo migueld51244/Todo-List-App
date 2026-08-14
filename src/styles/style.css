@@ -18,3 +18,29 @@ body {
 .sidebar {
   border-right: 3px solid rgba(213, 28, 28, 0.765);
 }
+
+/* New Project Prompt */
+.new-project-prompt {
+  background-color: rgba(193, 193, 233, 0.615);
+  border-radius: 5px;
+  padding: 2rem;
+  display: flex;
+  gap: 0.7rem;
+  flex-direction: column;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.new-project-prompt p {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgb(217, 21, 21);
+}
+
+.buttons-container {
+  display: flex;
+  gap: 0.3rem;
+}
