@@ -1,22 +1,22 @@
 import { projects } from "../modules/projects.js";
+import { createEl } from "../modules/utils/domHelper.js";
 
 export function promptProjectName() {
-  const prompt = document.createElement("div");
-  prompt.classList.add("new-project-prompt");
-  const promptTitle = document.createElement("p");
-  promptTitle.textContent = "Enter project name";
-  const promptInput = document.createElement("input");
-  promptInput.classList.add("project-name-input");
-  const buttonsContainer = document.createElement("div");
-  buttonsContainer.classList.add("buttons-container");
-  const cancelProjectBtn = document.createElement("button");
-  cancelProjectBtn.classList.add("cancel-project-btn");
-  cancelProjectBtn.textContent = "Cancel";
-  cancelProjectBtn.setAttribute("type", "button");
-  const createProjectBtn = document.createElement("button");
-  createProjectBtn.setAttribute("type", "button");
-  createProjectBtn.classList.add("create-project-btn");
-  createProjectBtn.textContent = "Create";
+  const prompt = createEl("div", { cls: "new-project-prompt" });
+  const promptTitle = createEl("p", { text: "Enter project name" });
+  const promptInput = createEl("input", { cls: "project-name-input" });
+
+  const buttonsContainer = createEl("div", { cls: "buttons-container" });
+  const cancelProjectBtn = createEl("button", {
+    cls: "cancel-project-btn",
+    text: "Cancel",
+    attrs: { type: "button" },
+  });
+  const createProjectBtn = createEl("button", {
+    cls: "create-project-btn",
+    text: "Create",
+    attrs: { type: "button" },
+  });
   buttonsContainer.append(cancelProjectBtn, createProjectBtn);
   prompt.append(promptTitle, promptInput, buttonsContainer);
   document.body.append(prompt);
