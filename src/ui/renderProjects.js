@@ -33,8 +33,8 @@ export function fetchName() {
 }
 
 export function renderProjects(projects) {
+  document.querySelector(".projects").innerHTML = "";
   projects.forEach((project) => {
-    document.querySelector(".projects").innerHTML = "";
     const projectItem = document.createElement("span");
     projectItem.textContent = project.name;
     document.querySelector(".projects").append(projectItem);
