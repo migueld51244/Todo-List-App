@@ -3,13 +3,11 @@ import { renderProjects } from "../ui/renderProjects.js";
 
 export const projects = [];
 
-class Project {
-  constructor(name) {
-    this.name = name;
-    this.id = crypto.randomUUID();
-    this.todos = [];
-    this.active = true;
-  }
+function Project(name) {
+  this.name = name;
+  this.id = crypto.randomUUID();
+  this.todos = [];
+  this.active = true;
 }
 
 function createProject(name) {
@@ -26,7 +24,6 @@ export function makeNewProjectActive(projects) {
   const lastItem = projects.length - 1;
   projects[lastItem].active = true;
 }
-
 
 // Toggle handler
 document.querySelector("main").addEventListener("click", (e) => {
