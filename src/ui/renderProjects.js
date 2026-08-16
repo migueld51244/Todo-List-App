@@ -35,10 +35,22 @@ export function fetchName() {
 export function renderProjects(projects) {
   document.querySelector(".projects").innerHTML = "";
   projects.forEach((project) => {
-    const projectItem = document.createElement("span");
-    projectItem.textContent = project.name;
-    document.querySelector(".projects").append(projectItem);
+    if (project.active === true) {
+      const projectItem = createEl("span", { cls: "project active" });
+            projectItem.setAttribute("data-id", project.id);
+      projectItem.textContent = project.name;
+      document.querySelector(".projects").append(projectItem)
+    } else {
+      const projectItem = createEl("span", { cls: "project" });
+      projectItem.setAttribute("data-id", project.id);
+      projectItem.textContent = project.name;
+      document.querySelector(".projects").append(projectItem);
+    }
   });
+}
+
+export function renderToggle() {
+  
 }
 
 /* Prompt Button Event Handler */

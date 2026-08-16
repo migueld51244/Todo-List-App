@@ -1,6 +1,11 @@
 import "./styles/style.css";
 import { state } from "./modules/state.js";
-import { createProject, projects } from "./modules/projects.js";
+import {
+  createProject,
+  makeNewProjectActive,
+  projects,
+  toggleProject,
+} from "./modules/projects.js";
 import {
   fetchName,
   killPrompt,
@@ -26,6 +31,7 @@ document.body.addEventListener("click", (e) => {
     }
     killPrompt();
     createProject(projectName);
+    makeNewProjectActive(projects);
     renderProjects(projects);
   } else if (e.target.matches(".cancel-project-btn")) {
     killPrompt();
