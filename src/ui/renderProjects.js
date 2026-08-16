@@ -1,4 +1,3 @@
-import { projects } from "../modules/projects.js";
 import { createEl } from "../modules/utils/domHelper.js";
 
 export function promptProjectName() {
