@@ -15,7 +15,7 @@ import {
 
 export function initApp() {
   document.querySelector("main").addEventListener("click", (e) => {
-    if (e.target.matches(".project")) {
+    if (e.target.matches(".project-name")) {
       const clickedItemId = e.target.dataset.id;
       projects.forEach((item) => {
         item.active = false;

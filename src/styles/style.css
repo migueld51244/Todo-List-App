@@ -37,8 +37,6 @@ button {
 }
 
 .sidebar span:not(.title) {
-  margin-left: 1rem;
-  margin-bottom: 1rem;
   display: block;
   text-align: left;
   cursor: pointer;
@@ -79,5 +77,25 @@ button {
 
 .buttons-container {
   display: flex;
+  gap: 0.3rem;
+}
+
+/* Project Items */
+.project-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid red;
+}
+
+.project-name {
+  padding: auto;
+}
+
+.project-action-btns {
+  height: 100%;
+  display: flex;
+  align-items: center;
   gap: 0.3rem;
 }
