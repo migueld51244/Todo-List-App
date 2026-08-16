@@ -25,19 +25,4 @@ export function makeNewProjectActive(projects) {
   projects[lastItem].active = true;
 }
 
-// Toggle handler
-document.querySelector("main").addEventListener("click", (e) => {
-  if (e.target.matches(".project")) {
-    const clickedItem = e.target;
-    const id = clickedItem.dataset.id;
-    projects.forEach((item) => {
-      item.active = false;
-    });
-    const clickedData = projects.find((obj) => obj.id === id);
-    clickedData.active = true;
-    state.currentProjectId = id;
-    renderProjects(projects);
-  }
-});
-
 export { createProject, Project };
