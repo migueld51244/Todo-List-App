@@ -40,9 +40,7 @@ export function deleteProject(id) {
 
 export function makeLastProjectActive() {
   if (!state.projects) return;
-  state.projects.forEach((project) => {
-    project.active = false;
-  });
+  deactivateAllProjects();
   const lastItem = state.projects.length - 1;
   state.projects[lastItem].active = true;
   state.currentProjectId = state.projects[lastItem].id;
