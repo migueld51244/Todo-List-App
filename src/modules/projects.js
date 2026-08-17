@@ -1,5 +1,3 @@
-import { state } from "./state.js";
-
 function Project(name) {
   this.name = name;
   this.id = crypto.randomUUID();
@@ -7,4 +5,8 @@ function Project(name) {
   this.active = true;
 }
 
-export { Project };
+function createProject(name) {
+  return new Project(name);
+}
+
+export { Project, createProject };

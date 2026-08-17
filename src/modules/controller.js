@@ -1,6 +1,6 @@
 import * as stateManager from "./state.js";
 import "../styles/style.css";
-import { Project } from "./projects.js";
+import { Project, createProject } from "./projects.js";
 import {
   fetchName,
   killPrompt,
@@ -33,7 +33,7 @@ export function initApp() {
         return;
       }
       killPrompt(e);
-      stateManager.addProject(stateManager.createProject(projectName));
+      stateManager.addProject(createProject(projectName));
       stateManager.makeNewProjectActive();
       renderProjects(stateManager.getProjects());
     } else if (

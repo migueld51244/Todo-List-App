@@ -17,10 +17,6 @@ export function getProjects() {
   return state.projects;
 }
 
-export function createProject(name) {
-  return new Project(name);
-}
-
 export function addProject(project) {
   state.projects.push(project);
   state.currentProjectId = project.id;
