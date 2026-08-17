@@ -1,4 +1,4 @@
-import { state } from "./state.js";
+import * as stateManager from "./state.js";
 import "../styles/style.css";
 import { Project } from "./projects.js";
 import {
@@ -14,14 +14,14 @@ export function initApp() {
   document.querySelector("main").addEventListener("click", (e) => {
     if (e.target.matches(".project-name")) {
       const clickedItemId = e.target.dataset.id;
-      const projects = Project.getProjects();
+      const projects = stateManager.getProjects();
       projects.forEach((item) => {
         item.active = false;
       });
       const clickedData = projects.find((obj) => obj.id === clickedItemId);
       clickedData.active = true;
-      state.currentProjectId = clickedItemId;
-      renderProjects(Project.getProjects());
+      stateManager.switchCurrentProject(clickedItemId);
+      renderProjects(stateManager.getProjects());
     }
   });
 
@@ -33,8 +33,9 @@ export function initApp() {
         return;
       }
       killPrompt(e);
-      Project.createProject(projectName);
-      renderProjects(Project.getProjects());
+      stateManager.addProject(stateManager.createProject(projectName));
+      stateManager.makeNewProjectActive();
+      renderProjects(stateManager.getProjects());
     } else if (
       e.target.matches(".cancel-project-btn") ||
       e.target.matches(".cancel-rename-btn")
@@ -48,15 +49,15 @@ export function initApp() {
     } else if (e.target.matches(".rename-btn")) {
       const name = fetchName();
       killPrompt(e);
-      Project.renameProject(projectId, name);
-      renderProjects(Project.getProjects());
+      stateManager.renameProject(projectId, name);
+      renderProjects(stateManager.getProjects());
       projectId = undefined;
     } else if (e.target.matches(".delete-project-btn")) {
       const container = e.target.closest("div").parentElement;
       const project = container.querySelector("span");
       projectId = project.dataset.id;
-      Project.deleteProject(projectId);
-      renderProjects(Project.getProjects());
+      stateManager.deleteProject(projectId);
+      renderProjects(stateManager.getProjects());
     }
   });
 
