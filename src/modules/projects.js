@@ -1,35 +1,43 @@
 import { state } from "./state.js";
-import { renderProjects } from "../ui/renderProjects.js";
 
-export const projects = [];
+const projects = [];
 
-function Project(name) {
-  this.name = name;
-  this.id = crypto.randomUUID();
-  this.todos = [];
-  this.active = true;
-}
+class Project {
+  constructor(name) {
+    this.name = name;
+    this.id = crypto.randomUUID();
+    this.todos = [];
+    this.active = true;
+  }
 
-function createProject(name) {
-  const newProject = new Project(name);
-  projects.push(newProject);
-  state.currentProjectId = newProject.id;
-  return newProject;
-}
+  static createProject(name) {
+    const newProject = new Project(name);
+    projects.push(newProject);
+    state.currentProjectId = newProject.id;
+    makeNewProjectActive();
+  }
 
-export function renameProject(id, newName) {
-  const project = projects.find((obj) => obj.id === id);
-  project.name = newName;
-}
+  static renameProject(id, newName) {
+    if (!id) return;
+    const project = projects.find((obj) => obj.id === id);
+    if (!project) return;
+    project.name = newName;
+  }
+  static deleteProject(id) {
+    if (!id) return;
+    const index = projects.findIndex((obj) => obj.id === id);
+    if (index !== -1) {
+      projects.splice(index, 1);
+    }
+  }
 
-export function deleteProject(id) {
-  const index = projects.findIndex((obj) => obj.id === id);
-  if (index !== -1) {
-    projects.splice(index, 1);
+  static getProjects() {
+    return projects;
   }
 }
 
-export function makeNewProjectActive(projects) {
+function makeNewProjectActive() {
+  if (!projects) return;
   projects.forEach((project) => {
     project.active = false;
   });
@@ -37,4 +45,4 @@ export function makeNewProjectActive(projects) {
   projects[lastItem].active = true;
 }
 
-export { createProject, Project };
+export { Project };

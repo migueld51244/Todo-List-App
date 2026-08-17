@@ -22,7 +22,7 @@ export function promptProjectName() {
 }
 
 export function killPrompt(e) {
-  const button = event.target;
+  const button = e.target;
   const prompt = button.closest("form");
   prompt.remove();
 }
