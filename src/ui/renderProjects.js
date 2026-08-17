@@ -7,12 +7,12 @@ export function promptProjectName() {
 
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {
-    cls: "cancel-project-btn",
+    cls: "cancel-btn",
     text: "Cancel",
     attrs: { type: "button" },
   });
   const createProjectBtn = createEl("button", {
-    cls: "create-project-btn",
+    cls: "create-btn",
     text: "Create",
     attrs: { type: "button" },
   });
@@ -24,7 +24,9 @@ export function promptProjectName() {
 export function killPrompt(e) {
   const button = e.target;
   const prompt = button.closest("form");
-  prompt.remove();
+  if (prompt) {
+    prompt.remove();
+  }
 }
 
 export function fetchName() {
@@ -74,7 +76,7 @@ export function promptRenameProject() {
 
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {
-    cls: "cancel-rename-btn",
+    cls: "cancel-btn",
     text: "Cancel",
     attrs: { type: "button" },
   });

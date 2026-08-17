@@ -1,5 +1,5 @@
-import * as stateManager from "./state.js";
 import "../styles/style.css";
+import * as stateManager from "./state.js";
 import { Project, createProject } from "./projects.js";
 import {
   fetchName,
@@ -9,24 +9,32 @@ import {
   renderProjects,
 } from "../ui/renderProjects.js";
 
-export function initApp() {
-  let projectId;
-  document.querySelector("main").addEventListener("click", (e) => {
-    if (e.target.matches(".project-name")) {
-      const clickedItemId = e.target.dataset.id;
-      const projects = stateManager.getProjects();
-      projects.forEach((item) => {
-        item.active = false;
-      });
-      const clickedData = projects.find((obj) => obj.id === clickedItemId);
-      clickedData.active = true;
-      stateManager.switchCurrentProject(clickedItemId);
-      renderProjects(stateManager.getProjects());
+const SELECTORS = {
+  MAIN: "main",
+  PROJECT_NAME: ".project-name",
+  NEW_PROJECT_BTN: ".new-project",
+  CREATE_PROJECT_BTN: ".create-btn",
+  RENAME_PROJECT_BUTTON: ".rename-project-btn",
+  RENAME_BUTTON: ".rename-btn",
+  CANCEL_BUTTON: ".cancel-btn",
+  DELETE_PROJECT_BUTTON: ".delete-project-btn",
+};
+
+const uiState = {
+  editingProjectId: null,
+};
+
+function handleNewProjectButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.NEW_PROJECT_BTN)) {
+      promptProjectName();
     }
   });
+}
 
-  document.body.addEventListener("click", (e) => {
-    if (e.target.matches(".create-project-btn")) {
+function handleCreateProjectButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.CREATE_PROJECT_BTN)) {
       const projectName = fetchName();
       if (!projectName) {
         alert("Please input a name for your project");
@@ -36,32 +44,71 @@ export function initApp() {
       stateManager.addProject(createProject(projectName));
       stateManager.makeNewProjectActive();
       renderProjects(stateManager.getProjects());
-    } else if (
-      e.target.matches(".cancel-project-btn") ||
-      e.target.matches(".cancel-rename-btn")
-    ) {
+    }
+  });
+}
+
+function handleCancelButtons() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.CANCEL_BUTTON)) {
       killPrompt(e);
-    } else if (e.target.matches(".rename-project-btn")) {
-      const container = e.target.closest("div").parentElement;
-      const project = container.querySelector("span");
-      projectId = project.dataset.id;
-      promptRenameProject();
-    } else if (e.target.matches(".rename-btn")) {
-      const name = fetchName();
-      killPrompt(e);
-      stateManager.renameProject(projectId, name);
-      renderProjects(stateManager.getProjects());
-      projectId = undefined;
-    } else if (e.target.matches(".delete-project-btn")) {
-      const container = e.target.closest("div").parentElement;
-      const project = container.querySelector("span");
-      projectId = project.dataset.id;
-      stateManager.deleteProject(projectId);
+    }
+  });
+}
+
+function handleSwitchProject() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.PROJECT_NAME)) {
+      uiState.editingProjectId = e.target.dataset.id;
+      stateManager.deactivateAllProjects();
+      stateManager.findClickedProject(uiState.editingProjectId).active = true;
+      stateManager.switchCurrentProject(uiState.editingProjectId);
       renderProjects(stateManager.getProjects());
     }
   });
+}
 
-  document.querySelector(".new-project").addEventListener("click", () => {
-    promptProjectName();
+function handleRenameProjectButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.RENAME_PROJECT_BUTTON)) {
+      const container = e.target.closest("div").parentElement;
+      const project = container.querySelector("span");
+      uiState.editingProjectId = project.dataset.id;
+      promptRenameProject();
+    }
   });
+}
+
+function handleRenameProject() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.RENAME_BUTTON)) {
+      const name = fetchName();
+      killPrompt(e);
+      stateManager.renameProject(uiState.editingProjectId, name);
+      renderProjects(stateManager.getProjects());
+      uiState.editingProjectId = undefined;
+    }
+  });
+}
+
+function handleDeleteButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.DELETE_PROJECT_BUTTON)) {
+      const container = e.target.closest("div").parentElement;
+      const project = container.querySelector("span");
+      uiState.editingProjectId = project.dataset.id;
+      stateManager.deleteProject(uiState.editingProjectId);
+      renderProjects(stateManager.getProjects());
+    }
+  });
+}
+
+export function initApp() {
+  handleNewProjectButton();
+  handleCreateProjectButton();
+  handleSwitchProject();
+  handleDeleteButton();
+  handleRenameProjectButton();
+  handleRenameProject();
+  handleCancelButtons();
 }

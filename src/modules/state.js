@@ -1,3 +1,4 @@
+import { initApp } from "./controller.js";
 import { Project } from "./projects.js";
 
 const state = {
@@ -44,4 +45,12 @@ export function makeNewProjectActive() {
   });
   const lastItem = state.projects.length - 1;
   state.projects[lastItem].active = true;
+}
+
+export function deactivateAllProjects() {
+  state.projects.forEach((p) => (p.active = false));
+}
+
+export function findClickedProject(id) {
+  return state.projects.find((obj) => obj.id === id);
 }
