@@ -42,7 +42,7 @@ function handleCreateProjectButton() {
       }
       killPrompt(e);
       stateManager.addProject(createProject(projectName));
-      stateManager.makeNewProjectActive();
+      stateManager.makeLastProjectActive();
       renderProjects(stateManager.getProjects());
     }
   });
@@ -98,6 +98,7 @@ function handleDeleteButton() {
       const project = container.querySelector("span");
       uiState.editingProjectId = project.dataset.id;
       stateManager.deleteProject(uiState.editingProjectId);
+      stateManager.makeLastProjectActive();
       renderProjects(stateManager.getProjects());
     }
   });
