@@ -1,7 +1,7 @@
 import { createEl } from "../modules/utils/domHelper.js";
 
 export function promptProjectName() {
-  const prompt = createEl("div", { cls: "new-project-prompt" });
+  const prompt = createEl("form", { cls: "new-project-prompt" });
   const promptTitle = createEl("p", { text: "Enter project name" });
   const promptInput = createEl("input", { cls: "project-name-input" });
 
@@ -21,8 +21,9 @@ export function promptProjectName() {
   document.body.append(prompt);
 }
 
-export function killPrompt() {
-  const prompt = document.querySelector(".new-project-prompt");
+export function killPrompt(e) {
+  const button = event.target;
+  const prompt = button.closest("form");
   prompt.remove();
 }
 
@@ -64,6 +65,27 @@ export function renderProjects(projects) {
       document.querySelector(".projects").append(projectContainer);
     }
   });
+}
+
+export function promptRenameProject() {
+  const prompt = createEl("form", { cls: "rename-project-prompt" });
+  const promptTitle = createEl("p", { text: "New name" });
+  const promptInput = createEl("input", { cls: "project-name-input" });
+
+  const buttonsContainer = createEl("div", { cls: "buttons-container" });
+  const cancelProjectBtn = createEl("button", {
+    cls: "cancel-rename-btn",
+    text: "Cancel",
+    attrs: { type: "button" },
+  });
+  const renameProjectBtn = createEl("button", {
+    cls: "rename-btn",
+    text: "Rename",
+    attrs: { type: "button" },
+  });
+  buttonsContainer.append(cancelProjectBtn, renameProjectBtn);
+  prompt.append(promptTitle, promptInput, buttonsContainer);
+  document.body.append(prompt);
 }
 
 /* Prompt Button Event Handler */

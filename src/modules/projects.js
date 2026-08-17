@@ -17,6 +17,18 @@ function createProject(name) {
   return newProject;
 }
 
+export function renameProject(id, newName) {
+  const project = projects.find((obj) => obj.id === id);
+  project.name = newName;
+}
+
+export function deleteProject(id) {
+  const index = projects.findIndex((obj) => obj.id === id);
+  if (index !== -1) {
+    projects.splice(index, 1);
+  }
+}
+
 export function makeNewProjectActive(projects) {
   projects.forEach((project) => {
     project.active = false;
