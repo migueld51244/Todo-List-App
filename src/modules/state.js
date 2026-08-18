@@ -1,4 +1,3 @@
-import { initApp } from "./controller.js";
 import { Project } from "./projects.js";
 
 const state = {
@@ -41,6 +40,7 @@ export function deleteProject(id) {
 export function makeLastProjectActive() {
   if (!state.projects) return;
   deactivateAllProjects();
+  if (state.projects.length === 0) return;
   const lastItem = state.projects.length - 1;
   state.projects[lastItem].active = true;
   state.currentProjectId = state.projects[lastItem].id;
