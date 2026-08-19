@@ -1,4 +1,5 @@
 import "../styles/style.css";
+import { format } from "date-fns";
 import * as stateManager from "./state.js";
 import { Project, createProject } from "./projects.js";
 import { promptTodoDetails } from "../ui/renderTodos.js";
@@ -44,9 +45,22 @@ function handleNewTodoButton() {
 function handleCreateTodoButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.CREATE_TODO_BTN)) {
-      const name = fetchName();
+      e.preventDefault();
+      const formData = new FormData(document.querySelector("form"));
+      const todoData = Object.fromEntries(formData);
+      todoData.date = format(todoData.date, "dd-MM-yyyy");
       killPrompt(e);
-      stateManager.addTodo(createTodo(name));
+      console.log(todoData);
+      stateManager.addTodo(
+        createTodo(
+          todoData.name,
+          todoData.description,
+          todoData.priority,
+          todoData.date,
+          todoData.notes,
+        ),
+      );
+      console.log(stateManager.getProjects());
     }
   });
 }
