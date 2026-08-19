@@ -26,7 +26,7 @@ export function addTodo(todo) {
   const projectId = getCurrentProject();
   const projects = getProjects()
   const project = projects.find(p => p.id == projectId);
-  project.push(todo);
+  project.todos.push(todo);
 }
 
 export function renameProject(id, newName) {
