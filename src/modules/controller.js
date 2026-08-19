@@ -1,6 +1,7 @@
 import "../styles/style.css";
 import * as stateManager from "./state.js";
 import { Project, createProject } from "./projects.js";
+import { promptTodoDetails } from "../ui/renderTodos.js";
 import {
   fetchName,
   killPrompt,
@@ -8,12 +9,16 @@ import {
   promptProjectName,
   renderProjects,
 } from "../ui/renderProjects.js";
+import { createTodo } from "./todos.js";
 
 const SELECTORS = {
   MAIN: "main",
   PROJECT_NAME: ".project-name",
   NEW_PROJECT_BTN: ".new-project",
+  NEW_TODO_BTN: ".new-todo",
+  CREATE_TODO_BTN: ".create-todo-btn",
   CREATE_PROJECT_BTN: ".create-btn",
+  CREATE_TODO_BTN: ".create-todo-btn",
   RENAME_PROJECT_BUTTON: ".rename-project-btn",
   RENAME_BUTTON: ".rename-btn",
   CANCEL_BUTTON: ".cancel-btn",
@@ -23,6 +28,28 @@ const SELECTORS = {
 const uiState = {
   editingProjectId: null,
 };
+
+function handleNewTodoButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.NEW_TODO_BTN)) {
+      if (stateManager.checkIfProjects(stateManager.getProjects())) {
+        return;
+      } else {
+        promptTodoDetails();
+      }
+    }
+  });
+}
+
+function handleCreateTodoButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.CREATE_TODO_BTN)) {
+      const name = fetchName();
+      killPrompt(e);
+      stateManager.addTodo(createTodo(name));
+    }
+  });
+}
 
 function handleNewProjectButton() {
   document.addEventListener("click", (e) => {
@@ -107,6 +134,8 @@ function handleDeleteButton() {
 }
 
 export function initApp() {
+  handleCreateTodoButton();
+  handleNewTodoButton();
   handleNewProjectButton();
   handleCreateProjectButton();
   handleSwitchProject();

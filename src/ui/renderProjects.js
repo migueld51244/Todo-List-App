@@ -3,7 +3,7 @@ import { createEl } from "../modules/utils/domHelper.js";
 export function promptProjectName() {
   const prompt = createEl("form", { cls: "new-project-prompt" });
   const promptTitle = createEl("p", { text: "Enter project name" });
-  const promptInput = createEl("input", { cls: "project-name-input" });
+  const promptInput = createEl("input", { cls: "name-input" });
 
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {
@@ -30,7 +30,7 @@ export function killPrompt(e) {
 }
 
 export function fetchName() {
-  const name = document.querySelector(".project-name-input").value;
+  const name = document.querySelector(".name-input").value;
   return name;
 }
 
@@ -72,7 +72,7 @@ export function renderProjects(projects) {
 export function promptRenameProject() {
   const prompt = createEl("form", { cls: "rename-project-prompt" });
   const promptTitle = createEl("p", { text: "New name" });
-  const promptInput = createEl("input", { cls: "project-name-input" });
+  const promptInput = createEl("input", { cls: "name-input" });
 
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {

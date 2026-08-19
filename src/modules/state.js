@@ -22,6 +22,13 @@ export function addProject(project) {
   state.currentProjectId = project.id;
 }
 
+export function addTodo(todo) {
+  const projectId = getCurrentProject();
+  const projects = getProjects()
+  const project = projects.find(p => p.id == projectId);
+  project.push(todo);
+}
+
 export function renameProject(id, newName) {
   if (!id) return;
   const project = state.projects.find((obj) => obj.id === id);
@@ -53,4 +60,10 @@ export function deactivateAllProjects() {
 
 export function findClickedProject(id) {
   return state.projects.find((obj) => obj.id === id);
+}
+
+export function checkIfProjects(projects) {
+  if (projects.length === 0) {
+    alert("Create a project first");
+  }
 }
