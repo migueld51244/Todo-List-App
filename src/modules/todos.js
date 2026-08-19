@@ -3,7 +3,6 @@ function Todo(name, desc, priority, due, notes) {
   this.id = crypto.randomUUID();
   this.description = desc;
   this.priority = priority;
-  this.description = desc;
   this.date = due;
   this.notes = notes;
   this.active = true;
