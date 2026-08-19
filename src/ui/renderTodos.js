@@ -57,7 +57,7 @@ data.forEach((item) => {
     });
   } else {
     const input = createEl("input", {
-      attrs: { id: `${item.id}`, type: `${item.type}` },
+      attrs: { id: `${item.id}`, type: `${item.type}`, name: `${item.name}` },
     });
     if (item.type === "date") {
       const today = new Date();
@@ -85,7 +85,7 @@ export function promptTodoDetails() {
   const createTodoBtn = createEl("button", {
     cls: "create-todo-btn",
     text: "Create",
-    attrs: { type: "button" },
+    attrs: { type: "submit" },
   });
   buttonsContainer.append(cancelTodoBtn, createTodoBtn);
   prompt.append(promptTitle, frag, buttonsContainer);
