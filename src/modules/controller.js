@@ -1,19 +1,16 @@
 import "../styles/style.css";
 import { format } from "date-fns";
 import * as stateManager from "./state.js";
+import * as promptManager from "../ui/prompts.js";
 import { createProject } from "./projects.js";
-import { promptTodoDetails, renderTodos } from "../ui/renderTodos.js";
-import {
-  fetchName,
-  killPrompt,
-  promptRenameProject,
-  promptProjectName,
-  renderProjects,
-} from "../ui/renderProjects.js";
+import { renderTodos } from "../ui/renderTodos.js";
+import { renderProjects } from "../ui/renderProjects.js";
 import { createTodo } from "./todos.js";
 
 const SELECTORS = {
   MAIN: "main",
+  NEW_PROJECT_FORM: ".new-project-prompt",
+  RENAME_PROJECT_PROMPT: ".rename-project-prompt",
   NEW_TODO_FORM: ".new-todo-prompt",
   PROJECT_NAME: ".project-name",
   NEW_PROJECT_BTN: ".new-project",
@@ -31,13 +28,21 @@ const uiState = {
   editingProjectId: null,
 };
 
+function killPrompt(e) {
+  const button = e.target;
+  const prompt = button.closest("form");
+  if (prompt) {
+    prompt.remove();
+  }
+}
+
 function handleNewTodoButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.NEW_TODO_BTN)) {
       if (stateManager.checkIfProjects(stateManager.getProjects())) {
         return;
       } else {
-        promptTodoDetails();
+        promptManager.promptTodoForm();
       }
     }
   });
@@ -69,21 +74,19 @@ function handleCreateTodoButton() {
 function handleNewProjectButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.NEW_PROJECT_BTN)) {
-      promptProjectName();
+      promptManager.promptProjectName({ renaming: false });
     }
   });
 }
 
 function handleCreateProjectButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.CREATE_PROJECT_BTN)) {
-      const projectName = fetchName();
-      if (!projectName) {
-        alert("Please input a name for your project");
-        return;
-      }
+  document.addEventListener("submit", (e) => {
+    if (e.target.matches(SELECTORS.NEW_PROJECT_FORM)) {
+      e.preventDefault();
+      const formData = new FormData(document.querySelector("form"));
+      const projectName = Object.fromEntries(formData);
       killPrompt(e);
-      stateManager.addProject(createProject(projectName));
+      stateManager.addProject(createProject(projectName.project_name));
       stateManager.makeLastProjectActive();
       renderProjects(stateManager.getProjects());
       renderTodos();
@@ -118,17 +121,22 @@ function handleRenameProjectButton() {
       const container = e.target.closest("div").parentElement;
       const project = container.querySelector("span");
       uiState.editingProjectId = project.dataset.id;
-      promptRenameProject();
+      promptManager.promptProjectName({ renaming: true });
     }
   });
 }
 
 function handleRenameProject() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.RENAME_BUTTON)) {
-      const name = fetchName();
+  document.addEventListener("submit", (e) => {
+    if (e.target.matches(SELECTORS.RENAME_PROJECT_PROMPT)) {
+      e.preventDefault();
+      const data = new FormData(document.querySelector("form"));
+      const projectName = Object.fromEntries(data);
       killPrompt(e);
-      stateManager.renameProject(uiState.editingProjectId, name);
+      stateManager.renameProject(
+        uiState.editingProjectId,
+        projectName.project_name,
+      );
       renderProjects(stateManager.getProjects());
       uiState.editingProjectId = undefined;
     }

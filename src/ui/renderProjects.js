@@ -1,39 +1,5 @@
 import { createEl } from "../modules/utils/domHelper.js";
 
-export function promptProjectName() {
-  const prompt = createEl("form", { cls: "new-project-prompt" });
-  const promptTitle = createEl("p", { text: "Enter project name" });
-  const promptInput = createEl("input", { cls: "name-input" });
-
-  const buttonsContainer = createEl("div", { cls: "buttons-container" });
-  const cancelProjectBtn = createEl("button", {
-    cls: "cancel-btn",
-    text: "Cancel",
-    attrs: { type: "button" },
-  });
-  const createProjectBtn = createEl("button", {
-    cls: "create-btn",
-    text: "Create",
-    attrs: { type: "button" },
-  });
-  buttonsContainer.append(cancelProjectBtn, createProjectBtn);
-  prompt.append(promptTitle, promptInput, buttonsContainer);
-  document.body.append(prompt);
-}
-
-export function killPrompt(e) {
-  const button = e.target;
-  const prompt = button.closest("form");
-  if (prompt) {
-    prompt.remove();
-  }
-}
-
-export function fetchName() {
-  const name = document.querySelector(".name-input").value;
-  return name;
-}
-
 export function renderProjects(projects) {
   document.querySelector(".projects").innerHTML = "";
   projects.forEach((project) => {
@@ -68,26 +34,3 @@ export function renderProjects(projects) {
     }
   });
 }
-
-export function promptRenameProject() {
-  const prompt = createEl("form", { cls: "rename-project-prompt" });
-  const promptTitle = createEl("p", { text: "New name" });
-  const promptInput = createEl("input", { cls: "name-input" });
-
-  const buttonsContainer = createEl("div", { cls: "buttons-container" });
-  const cancelProjectBtn = createEl("button", {
-    cls: "cancel-btn",
-    text: "Cancel",
-    attrs: { type: "button" },
-  });
-  const renameProjectBtn = createEl("button", {
-    cls: "rename-btn",
-    text: "Rename",
-    attrs: { type: "button" },
-  });
-  buttonsContainer.append(cancelProjectBtn, renameProjectBtn);
-  prompt.append(promptTitle, promptInput, buttonsContainer);
-  document.body.append(prompt);
-}
-
-/* Prompt Button Event Handler */

@@ -1,0 +1,148 @@
+import { createEl } from "../modules/utils/domHelper.js";
+import { format } from "date-fns";
+
+export function promptProjectName({ renaming }) {
+  let prompt;
+  let promptTitle;
+  if (renaming) {
+    prompt = createEl("form", { cls: "rename-project-prompt" });
+    promptTitle = createEl("label", {
+      text: "Enter new name",
+      attrs: { for: "name-input" },
+    });
+  } else {
+    prompt = createEl("form", { cls: "new-project-prompt" });
+    promptTitle = createEl("label", {
+      text: "Enter project name",
+      attrs: { for: "name-input" },
+    });
+  }
+  const promptInput = createEl("input", {
+    attrs: { name: "project_name", id: "name-input", required: "" },
+  });
+
+  const buttonsContainer = createEl("div", { cls: "buttons-container" });
+  const cancelProjectBtn = createEl("button", {
+    cls: "cancel-btn",
+    text: "Cancel",
+    attrs: { type: "button" },
+  });
+  const createProjectBtn = createEl("button", {
+    cls: "create-btn",
+    text: "Create",
+    attrs: { type: "submit" },
+  });
+  buttonsContainer.append(cancelProjectBtn, createProjectBtn);
+  prompt.append(promptTitle, promptInput, buttonsContainer);
+  document.body.append(prompt);
+}
+
+const todoFormData = [
+  {
+    name: "task_name",
+    text: "Enter todo name",
+    type: "text",
+    id: "todo-name-input",
+    required: true,
+  },
+  {
+    name: "description",
+    text: "Todo Description",
+    type: "text",
+    id: "todo-desc-input",
+    required: true,
+  },
+  {
+    name: "notes",
+    text: "Optional notes",
+    type: "text",
+    id: "todo-notes-input",
+    required: false,
+  },
+  {
+    name: "date",
+    text: "Due Date",
+    type: "date",
+    id: "todo-date-input",
+    required: true,
+  },
+  {
+    name: "priority",
+    text: "Choose todo priority",
+    type: "radio",
+    options: ["low", "medium", "urgent"],
+    id: "todo-priority-input",
+    required: true,
+  },
+];
+
+export function promptTodoForm() {
+  const frag = document.createDocumentFragment();
+  todoFormData.forEach((item) => {
+    const div = createEl("div", { cls: `${item.name}-area` });
+    if (item.type === "radio") {
+      const p = createEl("p", { text: `${item.text}` });
+      div.append(p);
+      item.options.forEach((priority) => {
+        const optionContainer = createEl("div", {
+          cls: `${priority}-priority`,
+        });
+        const optionLabel = createEl("label", {
+          text: `${priority}`,
+          attrs: { for: `${priority}-priority` },
+        });
+        const option = createEl("input", {
+          attrs: {
+            type: `${item.type}`,
+            name: `${item.name}`,
+            value: `${priority}`,
+            id: `${priority}-priority`,
+          },
+        });
+        if (item.required) {
+          option.setAttribute("required", "");
+        }
+        div.append(optionContainer);
+        optionContainer.append(optionLabel, option);
+      });
+    } else {
+      const input = createEl("input", {
+        attrs: {
+          id: `${item.id}`,
+          type: `${item.type}`,
+          name: `${item.name}`,
+        },
+      });
+      if (item.required) {
+        input.setAttribute("required", "");
+      }
+      if (item.type === "date") {
+        const today = new Date();
+        const minDate = format(today, "yyyy-MM-dd");
+        input.setAttribute("min", minDate);
+      }
+      const label = createEl("label", {
+        text: `${item.text}`,
+        attrs: { for: `${item.id}` },
+      });
+      div.append(label, input);
+    }
+    frag.append(div);
+  });
+  const prompt = createEl("form", { cls: "new-todo-prompt" });
+  const promptTitle = createEl("p", { text: "New Todo" });
+  const buttonsContainer = createEl("div", { cls: "buttons-container" });
+  const cancelTodoBtn = createEl("button", {
+    cls: "cancel-btn",
+    text: "Cancel",
+    attrs: { type: "button" },
+  });
+  const createTodoBtn = createEl("button", {
+    cls: "create-todo-btn",
+    text: "Create",
+    attrs: { type: "submit" },
+  });
+  buttonsContainer.append(cancelTodoBtn, createTodoBtn);
+  prompt.append(promptTitle, frag, buttonsContainer);
+  document.body.append(prompt);
+}
