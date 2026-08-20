@@ -7,6 +7,7 @@ export function renderTodos() {
   const id = getCurrentProject();
   const projects = getProjects();
   const activeProject = projects.find((p) => p.id === id);
+  if (!activeProject) return;
   const todos = activeProject.todos;
   const fragment = document.createDocumentFragment();
   let checkbox;
