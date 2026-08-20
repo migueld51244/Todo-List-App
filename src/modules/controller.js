@@ -85,6 +85,7 @@ function handleCreateProjectButton() {
       stateManager.addProject(createProject(projectName));
       stateManager.makeLastProjectActive();
       renderProjects(stateManager.getProjects());
+      renderTodos();
     }
   });
 }
@@ -105,6 +106,7 @@ function handleSwitchProject() {
       stateManager.findClickedProject(uiState.editingProjectId).active = true;
       stateManager.switchCurrentProject(uiState.editingProjectId);
       renderProjects(stateManager.getProjects());
+      renderTodos();
     }
   });
 }
@@ -143,6 +145,7 @@ function handleDeleteButton() {
         stateManager.makeLastProjectActive();
       }
       renderProjects(stateManager.getProjects());
+      renderTodos();
     }
   });
 }
