@@ -12,8 +12,10 @@ export function renderTodos() {
   const fragment = document.createDocumentFragment();
   let checkbox;
   todos.forEach((todo) => {
-    // Add them a unique id later
-    const todoContainer = createEl("div", { cls: "todo-item" });
+    const todoContainer = createEl("div", {
+      cls: "todo-item",
+    });
+    todoContainer.dataset.id = todo.id;
     const todoName = createEl("p", { text: `${todo.name}` });
     const todoDesc = createEl("p", { text: `${todo.description}` });
     const todoPriority = createEl("p", { text: `${todo.priority}` });
