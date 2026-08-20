@@ -31,50 +31,49 @@ const data = [
   },
 ];
 
-const frag = document.createDocumentFragment();
-data.forEach((item) => {
-  const div = createEl("div", { cls: `${item.name}-area` });
-  if (item.type === "radio") {
-    const p = createEl("p", { text: `${item.text}` });
-    div.append(p);
-    item.options.forEach((priority) => {
-      const optionContainer = createEl("div", {
-        cls: `${priority}-priority`,
-      });
-      const optionLabel = createEl("label", {
-        text: `${priority}`,
-        attrs: { for: `${priority}-priority` },
-      });
-      const option = createEl("input", {
-        attrs: {
-          type: "radio",
-          name: "priority",
-          value: `${priority}`,
-          id: `${priority}-priority`,
-        },
-      });
-      div.append(optionContainer);
-      optionContainer.append(optionLabel, option);
-    });
-  } else {
-    const input = createEl("input", {
-      attrs: { id: `${item.id}`, type: `${item.type}`, name: `${item.name}` },
-    });
-    if (item.type === "date") {
-      const today = new Date();
-      const minDate = format(today, "yyyy-MM-dd");
-      input.setAttribute("min", minDate);
-    }
-    const label = createEl("label", {
-      text: `${item.text}`,
-      attrs: { for: `${item.id}` },
-    });
-    div.append(label, input);
-  }
-  frag.append(div);
-});
-
 export function promptTodoDetails() {
+  const frag = document.createDocumentFragment();
+  data.forEach((item) => {
+    const div = createEl("div", { cls: `${item.name}-area` });
+    if (item.type === "radio") {
+      const p = createEl("p", { text: `${item.text}` });
+      div.append(p);
+      item.options.forEach((priority) => {
+        const optionContainer = createEl("div", {
+          cls: `${priority}-priority`,
+        });
+        const optionLabel = createEl("label", {
+          text: `${priority}`,
+          attrs: { for: `${priority}-priority` },
+        });
+        const option = createEl("input", {
+          attrs: {
+            type: "radio",
+            name: "priority",
+            value: `${priority}`,
+            id: `${priority}-priority`,
+          },
+        });
+        div.append(optionContainer);
+        optionContainer.append(optionLabel, option);
+      });
+    } else {
+      const input = createEl("input", {
+        attrs: { id: `${item.id}`, type: `${item.type}`, name: `${item.name}` },
+      });
+      if (item.type === "date") {
+        const today = new Date();
+        const minDate = format(today, "yyyy-MM-dd");
+        input.setAttribute("min", minDate);
+      }
+      const label = createEl("label", {
+        text: `${item.text}`,
+        attrs: { for: `${item.id}` },
+      });
+      div.append(label, input);
+    }
+    frag.append(div);
+  });
   const prompt = createEl("form", { cls: "new-todo-prompt" });
   const promptTitle = createEl("p", { text: "New Todo" });
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
@@ -94,11 +93,12 @@ export function promptTodoDetails() {
 }
 
 export function renderTodos() {
+  const todosArea = document.querySelector(".todo-area");
+  todosArea.innerHTML = "";
   const id = getCurrentProject();
   const projects = getProjects();
   const activeProject = projects.find((p) => p.id === id);
   const todos = activeProject.todos;
-  const todosArea = document.querySelector(".todo-area");
   const fragment = document.createDocumentFragment();
   todos.forEach((todo) => {
     // Add them a unique id later
