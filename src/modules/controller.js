@@ -39,7 +39,8 @@ function killPrompt(e) {
 function handleNewTodoButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.NEW_TODO_BTN)) {
-      if (stateManager.checkIfProjects(stateManager.getProjects())) {
+      if (stateManager.getProjects().length === 0) {
+        alert("Create a project first");
         return;
       } else {
         promptManager.promptTodoForm();
