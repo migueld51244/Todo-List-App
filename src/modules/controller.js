@@ -14,6 +14,7 @@ import { createTodo } from "./todos.js";
 
 const SELECTORS = {
   MAIN: "main",
+  NEW_TODO_FORM: ".new-todo-prompt",
   PROJECT_NAME: ".project-name",
   NEW_PROJECT_BTN: ".new-project",
   NEW_TODO_BTN: ".new-todo",
@@ -43,8 +44,8 @@ function handleNewTodoButton() {
 }
 
 function handleCreateTodoButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.CREATE_TODO_BTN)) {
+  document.addEventListener("submit", (e) => {
+    if (e.target.matches(SELECTORS.NEW_TODO_FORM)) {
       e.preventDefault();
       const formData = new FormData(document.querySelector("form"));
       const todoData = Object.fromEntries(formData);
@@ -53,7 +54,7 @@ function handleCreateTodoButton() {
       console.log(todoData);
       stateManager.addTodo(
         createTodo(
-          todoData.name,
+          todoData.task_name,
           todoData.description,
           todoData.priority,
           todoData.date,

@@ -4,30 +4,40 @@ import { getCurrentProject, getProjects } from "../modules/state.js";
 
 const data = [
   {
-    name: "name",
+    name: "task_name",
     text: "Enter todo name",
     type: "text",
     id: "todo-name-input",
+    required: true,
   },
   {
     name: "description",
     text: "Todo Description",
     type: "text",
     id: "todo-desc-input",
+    required: true,
   },
   {
     name: "notes",
     text: "Optional notes",
     type: "text",
     id: "todo-notes-input",
+    required: false,
   },
-  { name: "date", text: "Due Date", type: "date", id: "todo-date-input" },
+  {
+    name: "date",
+    text: "Due Date",
+    type: "date",
+    id: "todo-date-input",
+    required: true,
+  },
   {
     name: "priority",
     text: "Choose todo priority",
     type: "radio",
     options: ["low", "medium", "urgent"],
     id: "todo-priority-input",
+    required: true,
   },
 ];
 
@@ -48,19 +58,29 @@ export function promptTodoDetails() {
         });
         const option = createEl("input", {
           attrs: {
-            type: "radio",
-            name: "priority",
+            type: `${item.type}`,
+            name: `${item.name}`,
             value: `${priority}`,
             id: `${priority}-priority`,
           },
         });
+        if (item.required) {
+          option.setAttribute("required", "");
+        }
         div.append(optionContainer);
         optionContainer.append(optionLabel, option);
       });
     } else {
       const input = createEl("input", {
-        attrs: { id: `${item.id}`, type: `${item.type}`, name: `${item.name}` },
+        attrs: {
+          id: `${item.id}`,
+          type: `${item.type}`,
+          name: `${item.name}`,
+        },
       });
+      if (item.required) {
+        input.setAttribute("required", "");
+      }
       if (item.type === "date") {
         const today = new Date();
         const minDate = format(today, "yyyy-MM-dd");
