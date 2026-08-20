@@ -10,7 +10,21 @@ export function renderTodos() {
   if (!activeProject) return;
   const todos = activeProject.todos;
   const fragment = document.createDocumentFragment();
-  let checkbox;
+
+  const buttons = createEl("div", { cls: "todo-action-buttons" });
+
+  const editBtn = createEl("button", {
+    cls: "edit-todo-btn",
+    text: "Edit",
+    attrs: { type: "button" },
+  });
+  const delBtn = createEl("button", {
+    cls: "delete-todo-btn",
+    text: "Delete",
+    attrs: { type: "button" },
+  });
+
+  buttons.append(editBtn, delBtn);
   todos.forEach((todo) => {
     const todoContainer = createEl("div", {
       cls: "todo-item",
@@ -21,16 +35,15 @@ export function renderTodos() {
     const todoPriority = createEl("p", { text: `${todo.priority}` });
     const todoDate = createEl("p", { text: `${todo.date}` });
     const todoNotes = createEl("p", { text: `${todo.name}` });
-    if (todo.active) {
-      checkbox = createEl("div", { cls: "checkbox" });
-    }
+    const checkbox = createEl("div", { cls: "checkbox" });
     todoContainer.append(
+      checkbox,
       todoName,
       todoDesc,
       todoPriority,
       todoDate,
       todoNotes,
-      checkbox,
+      buttons,
     );
     fragment.append(todoContainer);
   });
