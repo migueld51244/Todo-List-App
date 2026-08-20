@@ -59,9 +59,3 @@ export function deactivateAllProjects() {
 export function findClickedProject(id) {
   return state.projects.find((obj) => obj.id === id);
 }
-
-export function checkIfProjects(projects) {
-  if (projects.length === 0) {
-    alert("Create a project first");
-  }
-}
