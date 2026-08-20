@@ -1,7 +1,7 @@
 import "../styles/style.css";
 import { format } from "date-fns";
 import * as stateManager from "./state.js";
-import { Project, createProject } from "./projects.js";
+import { createProject } from "./projects.js";
 import { promptTodoDetails, renderTodos } from "../ui/renderTodos.js";
 import {
   fetchName,

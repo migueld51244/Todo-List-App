@@ -9,4 +9,4 @@ function createProject(name) {
   return new Project(name);
 }
 
-export { Project, createProject };
+export { createProject };

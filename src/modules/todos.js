@@ -12,4 +12,4 @@ function createTodo(name, desc, priority, due, notes) {
   return new Todo(name, desc, priority, due, notes);
 }
 
-export { Todo, createTodo };
+export { createTodo };
