@@ -2,7 +2,7 @@ import "../styles/style.css";
 import { format } from "date-fns";
 import * as stateManager from "./state.js";
 import { Project, createProject } from "./projects.js";
-import { promptTodoDetails } from "../ui/renderTodos.js";
+import { promptTodoDetails, renderTodos } from "../ui/renderTodos.js";
 import {
   fetchName,
   killPrompt,
@@ -60,7 +60,7 @@ function handleCreateTodoButton() {
           todoData.notes,
         ),
       );
-      console.log(stateManager.getProjects());
+      renderTodos();
     }
   });
 }

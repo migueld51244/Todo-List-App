@@ -1,5 +1,6 @@
 import { createEl } from "../modules/utils/domHelper.js";
 import { format } from "date-fns";
+import { getCurrentProject, getProjects } from "../modules/state.js";
 
 const data = [
   {
@@ -93,6 +94,26 @@ export function promptTodoDetails() {
 }
 
 export function renderTodos() {
-  // Get current project id
-  // loop throighty projects todos and display it;
+  const id = getCurrentProject();
+  const projects = getProjects();
+  const activeProject = projects.find((p) => p.id === id);
+  const todos = activeProject.todos;
+  const todosArea = document.querySelector(".todo-area");
+  const fragment = document.createDocumentFragment();
+  todos.forEach((todo) => {
+    // Add them a unique id later
+    const todoContainer = createEl("div", { cls: "todo-item" });
+    const todoName = createEl("p", { text: `${todo.name}` });
+    const todoDesc = createEl("p", { text: `${todo.description}` });
+    const todoPriority = createEl("p", { text: `${todo.priority}` });
+    const todoDate = createEl("p", { text: `${todo.date}` });
+    const todoNotes = createEl("p", { text: `${todo.name}` });
+    // this makes the project un active
+    if (todo.active) {
+      const checkBox = createEl("div", { cls: "checkbox" });
+    }
+    todoContainer.append(todoName, todoDesc, todoPriority, todoDate, todoNotes);
+    fragment.append(todoContainer);
+  });
+  todosArea.append(fragment);
 }
