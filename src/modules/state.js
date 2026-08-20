@@ -1,5 +1,3 @@
-import { Project } from "./projects.js";
-
 const state = {
   currentProjectId: null,
   projects: [],
@@ -24,8 +22,8 @@ export function addProject(project) {
 
 export function addTodo(todo) {
   const projectId = getCurrentProject();
-  const projects = getProjects()
-  const project = projects.find(p => p.id == projectId);
+  const projects = getProjects();
+  const project = projects.find((p) => p.id == projectId);
   project.todos.push(todo);
 }
 
