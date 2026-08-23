@@ -11,21 +11,20 @@ export function renderTodos() {
   const todos = activeProject.todos;
   const fragment = document.createDocumentFragment();
 
-  const buttons = createEl("div", { cls: "todo-action-buttons" });
-
-  const editBtn = createEl("button", {
-    cls: "edit-todo-btn",
-    text: "Edit",
-    attrs: { type: "button" },
-  });
-  const delBtn = createEl("button", {
-    cls: "delete-todo-btn",
-    text: "Delete",
-    attrs: { type: "button" },
-  });
-
-  buttons.append(editBtn, delBtn);
   todos.forEach((todo) => {
+    const buttons = createEl("div", { cls: "todo-action-buttons" });
+
+    const editBtn = createEl("button", {
+      cls: "edit-todo-btn",
+      text: "Edit",
+      attrs: { type: "button" },
+    });
+    const delBtn = createEl("button", {
+      cls: "delete-todo-btn",
+      text: "Delete",
+      attrs: { type: "button" },
+    });
+    buttons.append(editBtn, delBtn);
     const todoContainer = createEl("div", {
       cls: "todo-item",
     });
