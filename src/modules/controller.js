@@ -22,6 +22,7 @@ const SELECTORS = {
   RENAME_BUTTON: ".rename-btn",
   CANCEL_BUTTON: ".cancel-btn",
   DELETE_PROJECT_BUTTON: ".delete-project-btn",
+  DELETE_TODO_BUTTON: ".delete-todo-btn",
 };
 
 const uiState = {
@@ -151,10 +152,20 @@ function handleDeleteButton() {
       const project = container.querySelector("span");
       uiState.editingProjectId = project.dataset.id;
       stateManager.deleteProject(uiState.editingProjectId);
-      if (stateManager.getCurrentProject() === uiState.editingProjectId) {
+      if (stateManager.getCurrentProjectId() === uiState.editingProjectId) {
         stateManager.makeLastProjectActive();
       }
       renderProjects(stateManager.getProjects());
+      renderTodos();
+    }
+  });
+}
+
+function handleDeleteTodoButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(SELECTORS.DELETE_TODO_BUTTON)) {
+      const container = e.target.closest("div.todo-item");
+      stateManager.deleteTodo(container.dataset.id);
       renderTodos();
     }
   });
@@ -170,4 +181,5 @@ export function initApp() {
   handleRenameProjectButton();
   handleRenameProject();
   handleCancelButtons();
+  handleDeleteTodoButton();
 }

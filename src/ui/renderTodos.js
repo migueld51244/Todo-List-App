@@ -1,10 +1,10 @@
 import { createEl } from "../modules/utils/domHelper.js";
-import { getCurrentProject, getProjects } from "../modules/state.js";
+import { getCurrentProjectId, getProjects } from "../modules/state.js";
 
 export function renderTodos() {
   const todosArea = document.querySelector(".todo-area");
   todosArea.innerHTML = "";
-  const id = getCurrentProject();
+  const id = getCurrentProjectId();
   const projects = getProjects();
   const activeProject = projects.find((p) => p.id === id);
   if (!activeProject) return;

@@ -55,7 +55,9 @@ button {
 }
 
 /* New Project Prompt */
-.new-project-prompt, .rename-project-prompt, .new-todo-prompt {
+.new-project-prompt,
+.rename-project-prompt,
+.new-todo-prompt {
   background-color: rgba(193, 193, 233, 0.615);
   border-radius: 5px;
   padding: 2rem;
@@ -97,4 +99,9 @@ button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+.todo-item {
+  border: 1px solid red;
+  margin: 0.5rem;
 }

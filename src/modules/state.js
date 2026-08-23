@@ -3,7 +3,7 @@ const state = {
   projects: [],
 };
 
-export function getCurrentProject() {
+export function getCurrentProjectId() {
   return state.currentProjectId;
 }
 
@@ -21,7 +21,7 @@ export function addProject(project) {
 }
 
 export function addTodo(todo) {
-  const projectId = getCurrentProject();
+  const projectId = getCurrentProjectId();
   const projects = getProjects();
   const project = projects.find((p) => p.id == projectId);
   project.todos.push(todo);
@@ -63,9 +63,14 @@ export function findClickedProject(id) {
 // Delete and edit todo
 export function deleteTodo(id) {
   if (!id) return;
-  const todos = getCurrentProject().todos;
-  const index = todos.findIndex((obj) => obj.id === id);
-  if (index !== -1) {
-    todos.splice(index, 1);
-  }
+  const projects = getProjects();
+  const activeProject = projects.find(
+    (obj) => obj.id === getCurrentProjectId(),
+  );
+  const todos = activeProject.todos;
+  if (todos.length === 0) return;
+  const todoIndex = todos.findIndex((obj) => obj.id === id);
+  if (activeProject !== -1) {
+    todos.splice(todoIndex, 1);
+  } else return;
 }
