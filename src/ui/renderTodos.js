@@ -33,7 +33,7 @@ export function renderTodos() {
     const todoDesc = createEl("p", { text: `${todo.description}` });
     const todoPriority = createEl("p", { text: `${todo.priority}` });
     const todoDate = createEl("p", { text: `${todo.date}` });
-    const todoNotes = createEl("p", { text: `${todo.name}` });
+    const todoNotes = createEl("p", { text: `${todo.notes}` });
     const checkbox = createEl("div", { cls: "checkbox" });
     todoContainer.append(
       checkbox,

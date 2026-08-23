@@ -27,6 +27,7 @@ const SELECTORS = {
 
 const uiState = {
   editingProjectId: null,
+  editingTodoId: null,
 };
 
 function killPrompt(e) {
@@ -44,7 +45,7 @@ function handleNewTodoButton() {
         alert("Create a project first");
         return;
       } else {
-        promptManager.promptTodoForm();
+        promptManager.promptTodoForm({ editing: false });
       }
     }
   });
@@ -171,6 +172,36 @@ function handleDeleteTodoButton() {
   });
 }
 
+function handleEditTodo() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(".edit-todo-btn")) {
+      promptManager.promptTodoForm({ editing: true });
+      uiState.editingTodoId = e.target.closest("div.todo-item").dataset.id;
+    }
+  });
+}
+
+function handleEditTodoButton() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(".edit-todo-button")) {
+      e.preventDefault();
+      const formData = new FormData(document.querySelector("form"));
+      killPrompt(e);
+      const data = Object.fromEntries(formData);
+      const projects = stateManager.getProjects();
+      const projectId = stateManager.getCurrentProjectId();
+      const project = projects.find((project) => project.id === projectId);
+      const todo = project.todos.find(
+        (todo) => todo.id === uiState.editingTodoId,
+      );
+      console.log(todo);
+      stateManager.editTodo(todo, data);
+      uiState.editingTodoId = null;
+      renderTodos();
+    }
+  });
+}
+
 function handleCheckbox() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(".checkbox")) {
@@ -197,4 +228,6 @@ export function initApp() {
   handleCancelButtons();
   handleDeleteTodoButton();
   handleCheckbox();
+  handleEditTodo();
+  handleEditTodoButton();
 }

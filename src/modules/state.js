@@ -86,3 +86,21 @@ export function toggleTodo(todo) {
     todo.active = false;
   } else todo.active = true;
 }
+
+export function editTodo(todo, obj) {
+  if (obj.task_name) {
+    todo.name = obj.task_name;
+  }
+  if (obj.description) {
+    todo.description = obj.description;
+  }
+  if (obj.notes) {
+    todo.notes = obj.notes;
+  }
+  if (obj.date) {
+    todo.date = obj.date;
+  }
+  if (obj.priority) {
+    todo.priority = obj.priority;
+  }
+}

@@ -76,7 +76,7 @@ const todoFormData = [
   },
 ];
 
-export function promptTodoForm() {
+export function promptTodoForm({ editing }) {
   const frag = document.createDocumentFragment();
   todoFormData.forEach((item) => {
     const div = createEl("div", { cls: `${item.name}-area` });
@@ -99,9 +99,6 @@ export function promptTodoForm() {
             id: `${priority}-priority`,
           },
         });
-        if (item.required) {
-          option.setAttribute("required", "");
-        }
         div.append(optionContainer);
         optionContainer.append(optionLabel, option);
       });
@@ -113,9 +110,6 @@ export function promptTodoForm() {
           name: `${item.name}`,
         },
       });
-      if (item.required) {
-        input.setAttribute("required", "");
-      }
       if (item.type === "date") {
         const today = new Date();
         const minDate = format(today, "yyyy-MM-dd");
@@ -142,6 +136,11 @@ export function promptTodoForm() {
     text: "Create",
     attrs: { type: "submit" },
   });
+  if(editing) {
+    createTodoBtn.textContent = "Edit";
+    createTodoBtn.classList.replace("create-todo-btn", "edit-todo-button");
+    promptTitle.textContent = "Editing todo"
+  }
   buttonsContainer.append(cancelTodoBtn, createTodoBtn);
   prompt.append(promptTitle, frag, buttonsContainer);
   document.body.append(prompt);
