@@ -8,6 +8,7 @@ export function getCurrentProjectId() {
 }
 
 export function switchCurrentProject(id) {
+  if (!id) return;
   state.currentProjectId = id;
 }
 
@@ -16,19 +17,23 @@ export function getProjects() {
 }
 
 export function addProject(project) {
+  if (!project) return;
   state.projects.push(project);
   state.currentProjectId = project.id;
 }
 
 export function addTodo(todo) {
+  if (!todo) return;
   const projectId = getCurrentProjectId();
   const projects = getProjects();
   const project = projects.find((p) => p.id == projectId);
+  if (!project) return;
   project.todos.push(todo);
 }
 
 export function renameProject(id, newName) {
   if (!id) return;
+  if (!newName) return;
   const project = state.projects.find((obj) => obj.id === id);
   if (!project) return;
   project.name = newName;
@@ -57,10 +62,11 @@ export function deactivateAllProjects() {
 }
 
 export function findClickedProject(id) {
+  if (!id) return;
   return state.projects.find((obj) => obj.id === id);
 }
 
-// Delete and edit todo
+// Delete todo
 export function deleteTodo(id) {
   if (!id) return;
   const projects = getProjects();
