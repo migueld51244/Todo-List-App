@@ -6,6 +6,7 @@ import { createProject } from "./projects.js";
 import { renderTodos } from "../ui/renderTodos.js";
 import { renderProjects } from "../ui/renderProjects.js";
 import { createTodo } from "./todos.js";
+import { saveState } from "./localStorage.js";
 
 const SELECTORS = {
   MAIN: "main",
@@ -15,7 +16,6 @@ const SELECTORS = {
   PROJECT_NAME: ".project-name",
   NEW_PROJECT_BTN: ".new-project",
   NEW_TODO_BTN: ".new-todo",
-  CREATE_TODO_BTN: ".create-todo-btn",
   CREATE_PROJECT_BTN: ".create-btn",
   CREATE_TODO_BTN: ".create-todo-btn",
   RENAME_PROJECT_BUTTON: ".rename-project-btn",
@@ -35,6 +35,7 @@ function killPrompt(e) {
   const prompt = button.closest("form");
   if (prompt) {
     prompt.remove();
+    stateManager.enableButtons();
   }
 }
 
@@ -46,6 +47,7 @@ function handleNewTodoButton() {
         return;
       } else {
         promptManager.promptTodoForm({ editing: false });
+        stateManager.disableButtons();
       }
     }
   });
@@ -69,6 +71,7 @@ function handleCreateTodoButton() {
           todoData.notes,
         ),
       );
+      saveState();
       renderTodos();
     }
   });
@@ -78,6 +81,7 @@ function handleNewProjectButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.NEW_PROJECT_BTN)) {
       promptManager.promptProjectName({ renaming: false });
+      stateManager.disableButtons();
     }
   });
 }
@@ -92,6 +96,7 @@ function handleCreateProjectButton() {
       stateManager.addProject(createProject(projectName.project_name));
       stateManager.makeLastProjectActive();
       renderProjects(stateManager.getProjects());
+      saveState();
       renderTodos();
     }
   });
@@ -113,6 +118,7 @@ function handleSwitchProject() {
       stateManager.findClickedProject(uiState.editingProjectId).active = true;
       stateManager.switchCurrentProject(uiState.editingProjectId);
       renderProjects(stateManager.getProjects());
+      saveState();
       renderTodos();
     }
   });
@@ -125,6 +131,7 @@ function handleRenameProjectButton() {
       const project = container.querySelector("span");
       uiState.editingProjectId = project.dataset.id;
       promptManager.promptProjectName({ renaming: true });
+      stateManager.disableButtons();
     }
   });
 }
@@ -142,6 +149,7 @@ function handleRenameProject() {
       );
       renderProjects(stateManager.getProjects());
       uiState.editingProjectId = undefined;
+      saveState();
     }
   });
 }
@@ -158,6 +166,7 @@ function handleDeleteButton() {
       }
       renderProjects(stateManager.getProjects());
       renderTodos();
+      saveState();
     }
   });
 }
@@ -168,6 +177,7 @@ function handleDeleteTodoButton() {
       const container = e.target.closest("div.todo-item");
       stateManager.deleteTodo(container.dataset.id);
       renderTodos();
+      saveState();
     }
   });
 }
@@ -177,6 +187,7 @@ function handleEditTodo() {
     if (e.target.matches(".edit-todo-btn")) {
       promptManager.promptTodoForm({ editing: true });
       uiState.editingTodoId = e.target.closest("div.todo-item").dataset.id;
+      stateManager.disableButtons();
     }
   });
 }
@@ -198,6 +209,7 @@ function handleEditTodoButton() {
       stateManager.editTodo(todo, data);
       uiState.editingTodoId = null;
       renderTodos();
+      saveState();
     }
   });
 }
@@ -212,6 +224,7 @@ function handleCheckbox() {
       const todo = project.todos.find((todo) => todo.id === id);
       stateManager.toggleTodo(todo);
       renderTodos();
+      saveState()
     }
   });
 }
