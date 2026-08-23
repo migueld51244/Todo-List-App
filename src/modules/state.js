@@ -59,3 +59,13 @@ export function deactivateAllProjects() {
 export function findClickedProject(id) {
   return state.projects.find((obj) => obj.id === id);
 }
+
+// Delete and edit todo
+export function deleteTodo(id) {
+  if (!id) return;
+  const todos = getCurrentProject().todos;
+  const index = todos.findIndex((obj) => obj.id === id);
+  if (index !== -1) {
+    todos.splice(index, 1);
+  }
+}
