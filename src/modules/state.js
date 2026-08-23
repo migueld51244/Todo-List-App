@@ -80,3 +80,9 @@ export function deleteTodo(id) {
     todos.splice(todoIndex, 1);
   } else return;
 }
+
+export function toggleTodo(todo) {
+  if (todo.active) {
+    todo.active = false;
+  } else todo.active = true;
+}

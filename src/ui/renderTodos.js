@@ -44,6 +44,10 @@ export function renderTodos() {
       todoNotes,
       buttons,
     );
+    if (!todo.active) {
+      todoContainer.classList.add("crossed");
+      checkbox.textContent = "✔";
+    }
     fragment.append(todoContainer);
   });
   todosArea.append(fragment);

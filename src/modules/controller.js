@@ -171,6 +171,20 @@ function handleDeleteTodoButton() {
   });
 }
 
+function handleCheckbox() {
+  document.addEventListener("click", (e) => {
+    if (e.target.matches(".checkbox")) {
+      const id = e.target.closest("div.todo-item").dataset.id;
+      const projectId = stateManager.getCurrentProjectId();
+      const projects = stateManager.getProjects();
+      const project = projects.find((obj) => obj.id === projectId);
+      const todo = project.todos.find((todo) => todo.id === id);
+      stateManager.toggleTodo(todo);
+      renderTodos();
+    }
+  });
+}
+
 export function initApp() {
   handleCreateTodoButton();
   handleNewTodoButton();
@@ -182,4 +196,5 @@ export function initApp() {
   handleRenameProject();
   handleCancelButtons();
   handleDeleteTodoButton();
+  handleCheckbox();
 }
