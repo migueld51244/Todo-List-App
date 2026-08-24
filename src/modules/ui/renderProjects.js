@@ -1,5 +1,5 @@
-import { createEl } from "../modules/utils/dom.js";
-import { getCurrentProjectId } from "../modules/state.js";
+import { createEl } from "../utils/dom.js";
+import { getCurrentProjectId } from "../state.js";
 
 export function renderProjects(projects) {
   const projectsArea = document.querySelector(".projects");

@@ -1,5 +1,5 @@
-import { createEl } from "../modules/utils/dom.js";
-import { getCurrentProjectId, getProjects } from "../modules/state.js";
+import { createEl } from "../utils/dom.js";
+import { getCurrentProjectId, getProjects } from "../state.js";
 
 export function renderTodos() {
   const todosArea = document.querySelector(".todo-area");

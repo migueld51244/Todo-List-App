@@ -1,15 +1,10 @@
 import "../styles/style.css";
-import { format } from "date-fns";
-import * as stateManager from "./state.js";
-import * as promptManager from "../ui/prompts.js";
-import { createProject } from "./projects.js";
-import { renderTodos } from "../ui/renderTodos.js";
-import { renderProjects } from "../ui/renderProjects.js";
-import { createTodo } from "./todos.js";
-import { saveState } from "./localStorage.js";
-import { disableButtons, enableButtons } from "./utils/dom.js";
 
-const SELECTORS = {
+import { enableButtons } from "./utils/dom.js";
+import { initProjects } from "./controller/projectController.js";
+import { initTodos } from "./controller/todoController.js";
+
+export const SELECTORS = {
   MAIN: "main",
   NEW_PROJECT_FORM: ".new-project-prompt",
   RENAME_PROJECT_PROMPT: ".rename-project-prompt",
@@ -27,89 +22,13 @@ const SELECTORS = {
   DELETE_TODO_BUTTON: ".delete-todo-btn",
 };
 
-function killPrompt(e) {
+export function killPrompt(e) {
   const button = e.target;
   const prompt = button.closest("form");
   if (prompt) {
     prompt.remove();
     enableButtons();
   }
-}
-
-function handleNewTodoButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.NEW_TODO_BTN)) {
-      if (stateManager.getProjects().length === 0) {
-        alert("Create a project first");
-        return;
-      } else {
-        promptManager.promptTodoForm({ editing: false });
-        disableButtons();
-      }
-    }
-  });
-}
-
-function handleCreateAndEditTodoButton() {
-  document.addEventListener("submit", (e) => {
-    if (e.target.matches(SELECTORS.NEW_TODO_FORM)) {
-      e.preventDefault();
-      const formData = new FormData(e.target);
-      const todoData = Object.fromEntries(formData);
-      todoData.date = format(todoData.date, "dd-MM-yyyy");
-      killPrompt(e);
-      stateManager.addTodo(
-        createTodo(
-          todoData.task_name,
-          todoData.description,
-          todoData.priority,
-          todoData.date,
-          todoData.notes,
-        ),
-      );
-      saveState();
-      renderTodos();
-    }
-    if (e.target.matches(SELECTORS.EDIT_TODO_FORM)) {
-      e.preventDefault();
-      const formData = new FormData(e.target);
-      killPrompt(e);
-      const data = Object.fromEntries(formData);
-      data.date = format(data.date, "dd-MM-yyyy");
-      const todo = stateManager.findTodoById(
-        stateManager.getUiState().editingTodoId,
-      );
-      stateManager.editTodo(todo, data);
-      stateManager.getUiState().editingTodoId = null;
-      renderTodos();
-      saveState();
-    }
-  });
-}
-
-function handleNewProjectButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.NEW_PROJECT_BTN)) {
-      promptManager.promptProjectName({ renaming: false });
-      disableButtons();
-    }
-  });
-}
-
-function handleCreateProjectButton() {
-  document.addEventListener("submit", (e) => {
-    if (e.target.matches(SELECTORS.NEW_PROJECT_FORM)) {
-      e.preventDefault();
-      const formData = new FormData(document.querySelector("form"));
-      const projectName = Object.fromEntries(formData);
-      killPrompt(e);
-      stateManager.addProject(createProject(projectName.project_name));
-      stateManager.makeLastProjectActive();
-      renderProjects(stateManager.getProjects());
-      saveState();
-      renderTodos();
-    }
-  });
 }
 
 function handleCancelButtons() {
@@ -120,103 +39,7 @@ function handleCancelButtons() {
   });
 }
 
-function handleSwitchProject() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.PROJECT_NAME)) {
-      const id = e.target.closest("div").dataset.id;
-      stateManager.selectProject(id);
-      renderProjects(stateManager.getProjects());
-      saveState();
-      renderTodos();
-    }
-  });
-}
-
-function handleRenameProjectButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.RENAME_PROJECT_BUTTON)) {
-      const container = e.target.closest("div").parentElement;
-      stateManager.getUiState().editingProjectId = container.dataset.id;
-      promptManager.promptProjectName({ renaming: true });
-      disableButtons();
-    }
-  });
-}
-
-function handleRenameProject() {
-  document.addEventListener("submit", (e) => {
-    if (e.target.matches(SELECTORS.RENAME_PROJECT_PROMPT)) {
-      e.preventDefault();
-      const formData = new FormData(e.target);
-      const projectName = Object.fromEntries(formData);
-      killPrompt(e);
-      stateManager.renameProject(
-        stateManager.getUiState().editingProjectId,
-        projectName.project_name,
-      );
-      renderProjects(stateManager.getProjects());
-      saveState();
-    }
-  });
-}
-
-function handleDeleteButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.DELETE_PROJECT_BUTTON)) {
-      const container = e.target.closest("div").parentElement;
-      stateManager.deleteProject(container.dataset.id);
-      renderProjects(stateManager.getProjects());
-      renderTodos();
-      saveState();
-    }
-  });
-}
-
-function handleDeleteTodoButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.DELETE_TODO_BUTTON)) {
-      const container = e.target.closest("div.todo-item");
-      stateManager.deleteTodo(container.dataset.id);
-      renderTodos();
-      saveState();
-    }
-  });
-}
-
-function handleEditTodo() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(".edit-todo-btn")) {
-      stateManager.getUiState().editingTodoId =
-        e.target.closest("div.todo-item").dataset.id;
-      promptManager.promptTodoForm({ editing: true });
-      disableButtons();
-    }
-  });
-}
-
-function handleCheckbox() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(".checkbox")) {
-      const id = e.target.closest("div.todo-item").dataset.id;
-      const todo = stateManager.findTodoById(id);
-      stateManager.toggleTodo(todo);
-      renderTodos();
-      saveState();
-    }
-  });
-}
-
 export function initApp() {
-  handleCreateAndEditTodoButton();
-  handleNewTodoButton();
-  handleNewProjectButton();
-  handleCreateProjectButton();
-  handleSwitchProject();
-  handleDeleteButton();
-  handleRenameProjectButton();
-  handleRenameProject();
-  handleCancelButtons();
-  handleDeleteTodoButton();
-  handleCheckbox();
-  handleEditTodo();
+  initProjects();
+  initTodos();
 }

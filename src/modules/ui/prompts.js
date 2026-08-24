@@ -1,9 +1,5 @@
-import {
-  getUiState,
-  getCurrentProject,
-  getProjects,
-} from "../modules/state.js";
-import { createEl } from "../modules/utils/dom.js";
+import { getUiState, getCurrentProject, getProjects } from "../state.js";
+import { createEl } from "../utils/dom.js";
 import { format, parse } from "date-fns";
 
 export function promptProjectName({ renaming }) {
@@ -32,7 +28,7 @@ export function promptProjectName({ renaming }) {
     promptInput.value = getProjects().find(
       (p) => p.id === getUiState().editingProjectId,
     ).name;
-    createProjectBtn.textContent = "Rename"
+    createProjectBtn.textContent = "Rename";
   } else {
     prompt = createEl("form", { cls: "new-project-prompt" });
     promptTitle = createEl("label", {

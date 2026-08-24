@@ -1,3 +1,5 @@
+import { saveState } from "./localStorage.js";
+
 export const state = JSON.parse(localStorage.getItem("state")) || {
   currentProjectId: null,
   projects: [],
@@ -29,6 +31,7 @@ export function getCurrentProjectId() {
 export function switchCurrentProject(id) {
   if (!id) return;
   state.currentProjectId = id;
+  saveState();
 }
 
 export function getProjects() {
@@ -52,6 +55,7 @@ export function addProject(project) {
   if (!project) return;
   state.projects.push(project);
   state.currentProjectId = project.id;
+  saveState();
 }
 
 export function addTodo(todo) {
@@ -61,6 +65,7 @@ export function addTodo(todo) {
   const project = projects.find((p) => p.id == projectId);
   if (!project) return;
   project.todos.push(todo);
+  saveState();
 }
 
 export function renameProject(id, newName) {
@@ -70,11 +75,13 @@ export function renameProject(id, newName) {
   if (!project) return;
   project.name = newName;
   uiState.editingProjectId = undefined;
+  saveState();
 }
 
 export function selectProject(id) {
   uiState.editingProjectId = id;
   state.currentProjectId = id;
+  saveState();
 }
 
 export function deleteProject(id) {
@@ -88,6 +95,7 @@ export function deleteProject(id) {
     makeLastProjectActive();
   }
   uiState.editingProjectId = undefined;
+  saveState();
 }
 
 export function makeLastProjectActive() {
@@ -95,6 +103,7 @@ export function makeLastProjectActive() {
   if (state.projects.length === 0) return;
   const lastItem = state.projects.length - 1;
   state.currentProjectId = state.projects[lastItem].id;
+  saveState();
 }
 
 export function findClickedProject(id) {
@@ -114,12 +123,14 @@ export function deleteTodo(id) {
   if (todoIndex !== -1) {
     todos.splice(todoIndex, 1);
   } else return;
+  saveState();
 }
 
 export function toggleTodo(todo) {
   if (todo.active) {
     todo.active = false;
   } else todo.active = true;
+  saveState();
 }
 
 export function editTodo(todo, obj) {
@@ -138,4 +149,5 @@ export function editTodo(todo, obj) {
   if (obj.priority !== undefined) {
     todo.priority = obj.priority;
   }
+  saveState();
 }
