@@ -47,6 +47,7 @@ export function renderTodos() {
     if (!todo.active) {
       todoContainer.classList.add("crossed");
       checkbox.textContent = "✔";
+      editBtn.disabled = true;
     }
     fragment.append(todoContainer);
   });
