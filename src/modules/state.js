@@ -86,7 +86,6 @@ export function makeLastProjectActive() {
   const lastItem = state.projects.length - 1;
   state.projects[lastItem].active = true;
   state.currentProjectId = state.projects[lastItem].id;
-  console.log(state.currentProjectId);
 }
 
 export function deactivateAllProjects() {

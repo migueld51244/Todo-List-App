@@ -89,7 +89,6 @@ export function promptTodoForm({ editing }) {
   const todoData = getCurrentProject().todos.find(
     (t) => t.id === getUiState().editingTodoId,
   );
-  console.log(todoData);
   todoFormData.forEach((item) => {
     const div = createEl("div", { cls: `${item.name}-area` });
     if (item.type === "radio") {
