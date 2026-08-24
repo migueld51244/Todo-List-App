@@ -6,6 +6,7 @@ import { renderProjects } from "../ui/renderProjects.js";
 import { renderTodos } from "../ui/renderTodos.js";
 import { disableButtons } from "../utils/dom.js";
 import { killPrompt } from "../controller.js";
+import { saveState } from "../localStorage.js";
 
 function handleNewProjectButton() {
   document.addEventListener("click", (e) => {
@@ -20,11 +21,12 @@ function handleCreateProjectButton() {
   document.addEventListener("submit", (e) => {
     if (e.target.matches(SELECTORS.NEW_PROJECT_FORM)) {
       e.preventDefault();
-      const formData = new FormData(document.querySelector("form"));
+      const formData = new FormData(e.target);
       const projectName = Object.fromEntries(formData);
       killPrompt(e);
       stateManager.addProject(createProject(projectName.project_name));
       stateManager.makeLastProjectActive();
+      saveState(stateManager.state);
       renderProjects(stateManager.getProjects());
       renderTodos();
     }
@@ -36,6 +38,7 @@ function handleSwitchProject() {
     if (e.target.matches(SELECTORS.PROJECT_NAME)) {
       const id = e.target.closest("div").dataset.id;
       stateManager.selectProject(id);
+      saveState(stateManager.state);
       renderProjects(stateManager.getProjects());
       renderTodos();
     }
@@ -64,6 +67,7 @@ function handleRenameProject() {
         stateManager.getUiState().editingProjectId,
         projectName.project_name,
       );
+        saveState(stateManager.state);
       renderProjects(stateManager.getProjects());
     }
   });
@@ -74,6 +78,7 @@ function handleDeleteButton() {
     if (e.target.matches(SELECTORS.DELETE_PROJECT_BUTTON)) {
       const container = e.target.closest("div").parentElement;
       stateManager.deleteProject(container.dataset.id);
+      saveState(stateManager.state);
       renderProjects(stateManager.getProjects());
       renderTodos();
     }

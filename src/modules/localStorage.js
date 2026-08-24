@@ -1,5 +1,3 @@
-import { state } from "./state.js";
-
-export function saveState() {
+export function saveState(state) {
   localStorage.setItem("state", JSON.stringify(state));
 }

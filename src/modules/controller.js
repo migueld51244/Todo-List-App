@@ -42,4 +42,5 @@ function handleCancelButtons() {
 export function initApp() {
   initProjects();
   initTodos();
+  handleCancelButtons()
 }

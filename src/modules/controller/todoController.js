@@ -38,7 +38,7 @@ function handleCreateAndEditTodoButton() {
           todoData.notes,
         ),
       );
-      saveState();
+      saveState(stateManager.state);
       renderTodos();
     }
     if (e.target.matches(SELECTORS.EDIT_TODO_FORM)) {
@@ -53,7 +53,7 @@ function handleCreateAndEditTodoButton() {
       stateManager.editTodo(todo, data);
       stateManager.getUiState().editingTodoId = null;
       renderTodos();
-      saveState();
+      saveState(stateManager.state);
     }
   });
 }
@@ -64,7 +64,7 @@ function handleDeleteTodoButton() {
       const container = e.target.closest("div.todo-item");
       stateManager.deleteTodo(container.dataset.id);
       renderTodos();
-      saveState();
+      saveState(stateManager.state);
     }
   });
 }
@@ -87,7 +87,7 @@ function handleCheckbox() {
       const todo = stateManager.findTodoById(id);
       stateManager.toggleTodo(todo);
       renderTodos();
-      saveState();
+      saveState(stateManager.state);
     }
   });
 }
