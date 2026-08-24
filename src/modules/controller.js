@@ -179,7 +179,17 @@ function handleDeleteButton() {
       const project = container.querySelector("span");
       uiState.editingProjectId = project.dataset.id;
       stateManager.deleteProject(uiState.editingProjectId);
-      if (stateManager.getCurrentProjectId() === uiState.editingProjectId) {
+      if (
+        stateManager.getCurrentProjectId() === uiState.editingProjectId &&
+        stateManager.getProjects().indexOf(stateManager.getCurrentProject()) !==
+          stateManager.getProjects().length - 1
+      ) {
+        stateManager.makeNthProjectActive(
+          stateManager.getProjects().indexOf(stateManager.getCurrentProject()),
+        );
+      } else if (
+        stateManager.getCurrentProjectId() === uiState.editingProjectId
+      ) {
         stateManager.makeLastProjectActive();
       }
       renderProjects(stateManager.getProjects());
