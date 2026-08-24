@@ -176,15 +176,6 @@ function handleDeleteButton() {
       stateManager.deleteProject(stateManager.getUiState().editingProjectId);
       if (
         stateManager.getCurrentProjectId() ===
-          stateManager.getUiState().editingProjectId &&
-        stateManager.getProjects().indexOf(stateManager.getCurrentProject()) !==
-          stateManager.getProjects().length - 1
-      ) {
-        stateManager.makeNthProjectActive(
-          stateManager.getProjects().indexOf(stateManager.getCurrentProject()),
-        );
-      } else if (
-        stateManager.getCurrentProjectId() ===
         stateManager.getUiState().editingProjectId
       ) {
         stateManager.makeLastProjectActive();

@@ -89,16 +89,6 @@ export function makeLastProjectActive() {
   console.log(state.currentProjectId);
 }
 
-export function makeNthProjectActive(i) {
-  if (!state.projects) return;
-  deactivateAllProjects();
-  if (state.projects.length === 0) return;
-  const index = i + 1;
-  state.projects[index].active = true;
-  state.currentProjectId = state.projects[index].id;
-  console.log(state.currentProjectId);
-}
-
 export function deactivateAllProjects() {
   state.projects.forEach((p) => (p.active = false));
 }
@@ -108,7 +98,6 @@ export function findClickedProject(id) {
   return state.projects.find((obj) => obj.id === id);
 }
 
-// Delete todo
 export function deleteTodo(id) {
   if (!id) return;
   const projects = getProjects();
