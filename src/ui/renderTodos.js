@@ -1,4 +1,4 @@
-import { createEl } from "../modules/utils/domHelper.js";
+import { createEl } from "../modules/utils/dom.js";
 import { getCurrentProjectId, getProjects } from "../modules/state.js";
 
 export function renderTodos() {

@@ -15,3 +15,17 @@ export function createEl(el, { cls, text, attrs } = {}) {
     });
   return element;
 }
+
+export function disableButtons() {
+  const buttons = document.querySelectorAll("button");
+  buttons.forEach((btn) => {
+    if (!btn.closest("form")) {
+      btn.disabled = true;
+    } else btn.disabled = false;
+  });
+}
+
+export function enableButtons() {
+  const buttons = document.querySelectorAll("button");
+  buttons.forEach((btn) => (btn.disabled = false));
+}

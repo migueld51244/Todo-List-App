@@ -1,4 +1,4 @@
-import { createEl } from "../modules/utils/domHelper.js";
+import { createEl } from "../modules/utils/dom.js";
 
 export function renderProjects(projects) {
   document.querySelector(".projects").innerHTML = "";

@@ -134,17 +134,3 @@ export function editTodo(todo, obj) {
     todo.priority = obj.priority;
   }
 }
-
-export function disableButtons() {
-  const buttons = document.querySelectorAll("button");
-  buttons.forEach((btn) => {
-    if (!btn.closest("form")) {
-      btn.disabled = true;
-    } else btn.disabled = false;
-  });
-}
-
-export function enableButtons() {
-  const buttons = document.querySelectorAll("button");
-  buttons.forEach((btn) => (btn.disabled = false));
-}

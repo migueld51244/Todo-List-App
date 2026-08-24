@@ -7,6 +7,7 @@ import { renderTodos } from "../ui/renderTodos.js";
 import { renderProjects } from "../ui/renderProjects.js";
 import { createTodo } from "./todos.js";
 import { saveState } from "./localStorage.js";
+import { disableButtons, enableButtons } from "./utils/dom.js";
 
 const SELECTORS = {
   MAIN: "main",
@@ -31,7 +32,7 @@ function killPrompt(e) {
   const prompt = button.closest("form");
   if (prompt) {
     prompt.remove();
-    stateManager.enableButtons();
+    enableButtons();
   }
 }
 
@@ -43,7 +44,7 @@ function handleNewTodoButton() {
         return;
       } else {
         promptManager.promptTodoForm({ editing: false });
-        stateManager.disableButtons();
+        disableButtons();
       }
     }
   });
@@ -90,7 +91,7 @@ function handleNewProjectButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.NEW_PROJECT_BTN)) {
       promptManager.promptProjectName({ renaming: false });
-      stateManager.disableButtons();
+      disableButtons();
     }
   });
 }
@@ -144,7 +145,7 @@ function handleRenameProjectButton() {
       const project = container.querySelector("span");
       stateManager.getUiState().editingProjectId = project.dataset.id;
       promptManager.promptProjectName({ renaming: true });
-      stateManager.disableButtons();
+      disableButtons();
     }
   });
 }
@@ -204,7 +205,7 @@ function handleEditTodo() {
       stateManager.getUiState().editingTodoId =
         e.target.closest("div.todo-item").dataset.id;
       promptManager.promptTodoForm({ editing: true });
-      stateManager.disableButtons();
+      disableButtons();
     }
   });
 }

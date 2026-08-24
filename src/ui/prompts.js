@@ -3,7 +3,7 @@ import {
   getCurrentProject,
   getProjects,
 } from "../modules/state.js";
-import { createEl } from "../modules/utils/domHelper.js";
+import { createEl } from "../modules/utils/dom.js";
 import { format, parse } from "date-fns";
 
 export function promptProjectName({ renaming }) {
