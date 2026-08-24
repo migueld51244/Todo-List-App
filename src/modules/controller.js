@@ -53,7 +53,7 @@ function handleNewTodoButton() {
   });
 }
 
-function handleCreateTodoButton() {
+function handleCreateAndTodoButton() {
   document.addEventListener("submit", (e) => {
     if (e.target.matches(SELECTORS.NEW_TODO_FORM)) {
       e.preventDefault();
@@ -73,6 +73,24 @@ function handleCreateTodoButton() {
       );
       saveState();
       renderTodos();
+    }
+    if (e.target.matches(".edit-todo-prompt")) {
+      e.preventDefault();
+      const formData = new FormData(document.querySelector("form"));
+      killPrompt(e);
+      const data = Object.fromEntries(formData);
+      data.date = format(data.date, "dd-MM-yyyy");
+      const projects = stateManager.getProjects();
+      const projectId = stateManager.getCurrentProjectId();
+      const project = projects.find((project) => project.id === projectId);
+      const todo = project.todos.find(
+        (todo) => todo.id === uiState.editingTodoId,
+      );
+      console.log(todo);
+      stateManager.editTodo(todo, data);
+      uiState.editingTodoId = null;
+      renderTodos();
+      saveState();
     }
   });
 }
@@ -185,31 +203,9 @@ function handleDeleteTodoButton() {
 function handleEditTodo() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(".edit-todo-btn")) {
-      promptManager.promptTodoForm({ editing: true });
       uiState.editingTodoId = e.target.closest("div.todo-item").dataset.id;
+      promptManager.promptTodoForm({ editing: true });
       stateManager.disableButtons();
-    }
-  });
-}
-
-function handleEditTodoButton() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(".edit-todo-button")) {
-      e.preventDefault();
-      const formData = new FormData(document.querySelector("form"));
-      killPrompt(e);
-      const data = Object.fromEntries(formData);
-      const projects = stateManager.getProjects();
-      const projectId = stateManager.getCurrentProjectId();
-      const project = projects.find((project) => project.id === projectId);
-      const todo = project.todos.find(
-        (todo) => todo.id === uiState.editingTodoId,
-      );
-      console.log(todo);
-      stateManager.editTodo(todo, data);
-      uiState.editingTodoId = null;
-      renderTodos();
-      saveState();
     }
   });
 }
@@ -224,13 +220,13 @@ function handleCheckbox() {
       const todo = project.todos.find((todo) => todo.id === id);
       stateManager.toggleTodo(todo);
       renderTodos();
-      saveState()
+      saveState();
     }
   });
 }
 
 export function initApp() {
-  handleCreateTodoButton();
+  handleCreateAndTodoButton();
   handleNewTodoButton();
   handleNewProjectButton();
   handleCreateProjectButton();
@@ -242,5 +238,4 @@ export function initApp() {
   handleDeleteTodoButton();
   handleCheckbox();
   handleEditTodo();
-  handleEditTodoButton();
 }

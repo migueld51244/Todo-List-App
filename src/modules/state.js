@@ -101,19 +101,19 @@ export function toggleTodo(todo) {
 }
 
 export function editTodo(todo, obj) {
-  if (obj.task_name) {
+  if (obj.task_name !== undefined) {
     todo.name = obj.task_name;
   }
-  if (obj.description) {
+  if (obj.description !== undefined) {
     todo.description = obj.description;
   }
-  if (obj.notes) {
+  if (obj.notes !== undefined) {
     todo.notes = obj.notes;
   }
-  if (obj.date) {
+  if (obj.date !== undefined) {
     todo.date = obj.date;
   }
-  if (obj.priority) {
+  if (obj.priority !== undefined) {
     todo.priority = obj.priority;
   }
 }

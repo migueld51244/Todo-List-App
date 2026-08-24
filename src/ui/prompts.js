@@ -1,7 +1,7 @@
 import { uiState } from "../modules/controller.js";
 import { fetchData, getCurrentProject, getProjects } from "../modules/state.js";
 import { createEl } from "../modules/utils/domHelper.js";
-import { format } from "date-fns";
+import { format, parse } from "date-fns";
 
 export function promptProjectName({ renaming }) {
   let prompt;
@@ -83,6 +83,10 @@ const todoFormData = [
 
 export function promptTodoForm({ editing }) {
   const frag = document.createDocumentFragment();
+  const todoData = getCurrentProject().todos.find(
+    (t) => t.id === uiState.editingTodoId,
+  );
+  console.log(todoData);
   todoFormData.forEach((item) => {
     const div = createEl("div", { cls: `${item.name}-area` });
     if (item.type === "radio") {
@@ -104,6 +108,9 @@ export function promptTodoForm({ editing }) {
             id: `${priority}-priority`,
           },
         });
+        if (item.required) {
+          option.setAttribute("required", "");
+        }
         div.append(optionContainer);
         optionContainer.append(optionLabel, option);
       });
@@ -115,6 +122,9 @@ export function promptTodoForm({ editing }) {
           name: `${item.name}`,
         },
       });
+      if (item.required) {
+        input.setAttribute("required", "");
+      }
       if (item.type === "date") {
         const today = new Date();
         const minDate = format(today, "yyyy-MM-dd");
@@ -145,8 +155,18 @@ export function promptTodoForm({ editing }) {
     createTodoBtn.textContent = "Edit";
     createTodoBtn.classList.replace("create-todo-btn", "edit-todo-button");
     promptTitle.textContent = "Editing todo";
+    prompt.classList.replace("new-todo-prompt", "edit-todo-prompt");
   }
   buttonsContainer.append(cancelTodoBtn, createTodoBtn);
   prompt.append(promptTitle, frag, buttonsContainer);
   document.body.append(prompt);
+  if (editing && todoData) {
+    const form = document.querySelector("form.edit-todo-prompt");
+    form.elements.task_name.value = todoData.name;
+    form.elements.description.value = todoData.description;
+    form.elements.notes.value = todoData.notes ?? "";
+    const parsedDate = parse(todoData.date, "dd-MM-yyyy", new Date());
+    form.elements.date.value = format(parsedDate, "yyyy-MM-dd");
+    form.elements.priority.value = todoData.priority;
+  }
 }
