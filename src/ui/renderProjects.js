@@ -1,9 +1,18 @@
 import { createEl } from "../modules/utils/dom.js";
+import { getCurrentProjectId } from "../modules/state.js";
 
 export function renderProjects(projects) {
-  document.querySelector(".projects").innerHTML = "";
+  const projectsArea = document.querySelector(".projects");
+  projectsArea.innerHTML = "";
   projects.forEach((project) => {
     const projectContainer = createEl("div", { cls: "project-item" });
+
+    projectContainer.setAttribute("data-id", project.id);
+
+    const projectItem = createEl("span", {
+      cls: `project-name ${project.id === getCurrentProjectId() ? "active" : ""}`,
+      text: project.name,
+    });
 
     const actionButtons = createEl("div", { cls: "project-action-btns" });
 
@@ -18,19 +27,7 @@ export function renderProjects(projects) {
     });
 
     actionButtons.append(renameButton, deleteButton);
-
-    if (project.active === true) {
-      const projectItem = createEl("span", { cls: "project-name active" });
-      projectItem.setAttribute("data-id", project.id);
-      projectItem.textContent = project.name;
-      projectContainer.append(projectItem, actionButtons);
-      document.querySelector(".projects").append(projectContainer);
-    } else {
-      const projectItem = createEl("span", { cls: "project-name" });
-      projectItem.setAttribute("data-id", project.id);
-      projectItem.textContent = project.name;
-      projectContainer.append(projectItem, actionButtons);
-      document.querySelector(".projects").append(projectContainer);
-    }
+    projectContainer.append(projectItem, actionButtons);
+    projectsArea.append(projectContainer);
   });
 }

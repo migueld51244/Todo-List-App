@@ -12,23 +12,6 @@ export function promptProjectName({ renaming }) {
   const promptInput = createEl("input", {
     attrs: { name: "project_name", id: "name-input", required: "" },
   });
-  if (renaming) {
-    prompt = createEl("form", { cls: "rename-project-prompt" });
-    promptTitle = createEl("label", {
-      text: "Enter new name",
-      attrs: { for: "name-input" },
-    });
-    promptInput.value = getProjects().find(
-      (p) => p.id === getUiState().editingProjectId,
-    ).name;
-  } else {
-    prompt = createEl("form", { cls: "new-project-prompt" });
-    promptTitle = createEl("label", {
-      text: "Enter project name",
-      attrs: { for: "name-input" },
-    });
-  }
-
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {
     cls: "cancel-btn",
@@ -40,6 +23,24 @@ export function promptProjectName({ renaming }) {
     text: "Create",
     attrs: { type: "submit" },
   });
+  if (renaming) {
+    prompt = createEl("form", { cls: "rename-project-prompt" });
+    promptTitle = createEl("label", {
+      text: "Enter new name",
+      attrs: { for: "name-input" },
+    });
+    promptInput.value = getProjects().find(
+      (p) => p.id === getUiState().editingProjectId,
+    ).name;
+    createProjectBtn.textContent = "Rename"
+  } else {
+    prompt = createEl("form", { cls: "new-project-prompt" });
+    promptTitle = createEl("label", {
+      text: "Enter project name",
+      attrs: { for: "name-input" },
+    });
+  }
+
   buttonsContainer.append(cancelProjectBtn, createProjectBtn);
   prompt.append(promptTitle, promptInput, buttonsContainer);
   document.body.append(prompt);

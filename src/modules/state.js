@@ -13,12 +13,12 @@ export function getUiState() {
 }
 
 export function findProjectById(id) {
-  const project = state.projects.find(p => p.id === id);
+  const project = state.projects.find((p) => p.id === id);
   return project;
 }
 
 export function findTodoById(id) {
-  const todo = getCurrentProject().todos.find(t => t.id === id);
+  const todo = getCurrentProject().todos.find((t) => t.id === id);
   return todo;
 }
 
@@ -69,27 +69,32 @@ export function renameProject(id, newName) {
   const project = state.projects.find((obj) => obj.id === id);
   if (!project) return;
   project.name = newName;
+  uiState.editingProjectId = undefined;
+}
+
+export function selectProject(id) {
+  uiState.editingProjectId = id;
+  state.currentProjectId = id;
 }
 
 export function deleteProject(id) {
   if (!id) return;
+  uiState.editingProjectId = id;
   const index = state.projects.findIndex((obj) => obj.id === id);
   if (index !== -1) {
     state.projects.splice(index, 1);
   }
+  if (state.currentProjectId === uiState.editingProjectId) {
+    makeLastProjectActive();
+  }
+  uiState.editingProjectId = undefined;
 }
 
 export function makeLastProjectActive() {
   if (!state.projects) return;
-  deactivateAllProjects();
   if (state.projects.length === 0) return;
   const lastItem = state.projects.length - 1;
-  state.projects[lastItem].active = true;
   state.currentProjectId = state.projects[lastItem].id;
-}
-
-export function deactivateAllProjects() {
-  state.projects.forEach((p) => (p.active = false));
 }
 
 export function findClickedProject(id) {

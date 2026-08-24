@@ -123,14 +123,8 @@ function handleCancelButtons() {
 function handleSwitchProject() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.PROJECT_NAME)) {
-      stateManager.getUiState().editingProjectId = e.target.dataset.id;
-      stateManager.deactivateAllProjects();
-      stateManager.findClickedProject(
-        stateManager.getUiState().editingProjectId,
-      ).active = true;
-      stateManager.switchCurrentProject(
-        stateManager.getUiState().editingProjectId,
-      );
+      const id = e.target.closest("div").dataset.id;
+      stateManager.selectProject(id);
       renderProjects(stateManager.getProjects());
       saveState();
       renderTodos();
@@ -142,8 +136,7 @@ function handleRenameProjectButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.RENAME_PROJECT_BUTTON)) {
       const container = e.target.closest("div").parentElement;
-      const project = container.querySelector("span");
-      stateManager.getUiState().editingProjectId = project.dataset.id;
+      stateManager.getUiState().editingProjectId = container.dataset.id;
       promptManager.promptProjectName({ renaming: true });
       disableButtons();
     }
@@ -154,15 +147,14 @@ function handleRenameProject() {
   document.addEventListener("submit", (e) => {
     if (e.target.matches(SELECTORS.RENAME_PROJECT_PROMPT)) {
       e.preventDefault();
-      const data = new FormData(document.querySelector("form"));
-      const projectName = Object.fromEntries(data);
+      const formData = new FormData(e.target);
+      const projectName = Object.fromEntries(formData);
       killPrompt(e);
       stateManager.renameProject(
         stateManager.getUiState().editingProjectId,
         projectName.project_name,
       );
       renderProjects(stateManager.getProjects());
-      stateManager.getUiState().editingProjectId = undefined;
       saveState();
     }
   });
@@ -172,15 +164,7 @@ function handleDeleteButton() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.DELETE_PROJECT_BUTTON)) {
       const container = e.target.closest("div").parentElement;
-      const project = container.querySelector("span");
-      stateManager.getUiState().editingProjectId = project.dataset.id;
-      stateManager.deleteProject(stateManager.getUiState().editingProjectId);
-      if (
-        stateManager.getCurrentProjectId() ===
-        stateManager.getUiState().editingProjectId
-      ) {
-        stateManager.makeLastProjectActive();
-      }
+      stateManager.deleteProject(container.dataset.id);
       renderProjects(stateManager.getProjects());
       renderTodos();
       saveState();
