@@ -118,7 +118,7 @@ export function deleteTodo(id) {
   const todos = activeProject.todos;
   if (todos.length === 0) return;
   const todoIndex = todos.findIndex((obj) => obj.id === id);
-  if (activeProject !== -1) {
+  if (todoIndex !== -1) {
     todos.splice(todoIndex, 1);
   } else return;
 }
