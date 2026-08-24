@@ -1,5 +1,8 @@
-import { uiState } from "../modules/controller.js";
-import { fetchData, getCurrentProject, getProjects } from "../modules/state.js";
+import {
+  getUiState,
+  getCurrentProject,
+  getProjects,
+} from "../modules/state.js";
 import { createEl } from "../modules/utils/domHelper.js";
 import { format, parse } from "date-fns";
 
@@ -16,7 +19,7 @@ export function promptProjectName({ renaming }) {
       attrs: { for: "name-input" },
     });
     promptInput.value = getProjects().find(
-      (p) => p.id === uiState.editingProjectId,
+      (p) => p.id === getUiState().editingProjectId,
     ).name;
   } else {
     prompt = createEl("form", { cls: "new-project-prompt" });
@@ -84,7 +87,7 @@ const todoFormData = [
 export function promptTodoForm({ editing }) {
   const frag = document.createDocumentFragment();
   const todoData = getCurrentProject().todos.find(
-    (t) => t.id === uiState.editingTodoId,
+    (t) => t.id === getUiState().editingTodoId,
   );
   console.log(todoData);
   todoFormData.forEach((item) => {

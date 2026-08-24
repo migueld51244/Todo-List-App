@@ -13,6 +13,7 @@ const SELECTORS = {
   NEW_PROJECT_FORM: ".new-project-prompt",
   RENAME_PROJECT_PROMPT: ".rename-project-prompt",
   NEW_TODO_FORM: ".new-todo-prompt",
+  EDIT_TODO_FORM: ".edit-todo-prompt",
   PROJECT_NAME: ".project-name",
   NEW_PROJECT_BTN: ".new-project",
   NEW_TODO_BTN: ".new-todo",
@@ -23,11 +24,6 @@ const SELECTORS = {
   CANCEL_BUTTON: ".cancel-btn",
   DELETE_PROJECT_BUTTON: ".delete-project-btn",
   DELETE_TODO_BUTTON: ".delete-todo-btn",
-};
-
-export const uiState = {
-  editingProjectId: null,
-  editingTodoId: null,
 };
 
 function killPrompt(e) {
@@ -53,15 +49,14 @@ function handleNewTodoButton() {
   });
 }
 
-function handleCreateAndTodoButton() {
+function handleCreateAndEditTodoButton() {
   document.addEventListener("submit", (e) => {
     if (e.target.matches(SELECTORS.NEW_TODO_FORM)) {
       e.preventDefault();
-      const formData = new FormData(document.querySelector("form"));
+      const formData = new FormData(e.target);
       const todoData = Object.fromEntries(formData);
       todoData.date = format(todoData.date, "dd-MM-yyyy");
       killPrompt(e);
-      console.log(todoData);
       stateManager.addTodo(
         createTodo(
           todoData.task_name,
@@ -74,21 +69,17 @@ function handleCreateAndTodoButton() {
       saveState();
       renderTodos();
     }
-    if (e.target.matches(".edit-todo-prompt")) {
+    if (e.target.matches(SELECTORS.EDIT_TODO_FORM)) {
       e.preventDefault();
-      const formData = new FormData(document.querySelector("form"));
+      const formData = new FormData(e.target);
       killPrompt(e);
       const data = Object.fromEntries(formData);
       data.date = format(data.date, "dd-MM-yyyy");
-      const projects = stateManager.getProjects();
-      const projectId = stateManager.getCurrentProjectId();
-      const project = projects.find((project) => project.id === projectId);
-      const todo = project.todos.find(
-        (todo) => todo.id === uiState.editingTodoId,
+      const todo = stateManager.findTodoById(
+        stateManager.getUiState().editingTodoId,
       );
-      console.log(todo);
       stateManager.editTodo(todo, data);
-      uiState.editingTodoId = null;
+      stateManager.getUiState().editingTodoId = null;
       renderTodos();
       saveState();
     }
@@ -131,10 +122,14 @@ function handleCancelButtons() {
 function handleSwitchProject() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(SELECTORS.PROJECT_NAME)) {
-      uiState.editingProjectId = e.target.dataset.id;
+      stateManager.getUiState().editingProjectId = e.target.dataset.id;
       stateManager.deactivateAllProjects();
-      stateManager.findClickedProject(uiState.editingProjectId).active = true;
-      stateManager.switchCurrentProject(uiState.editingProjectId);
+      stateManager.findClickedProject(
+        stateManager.getUiState().editingProjectId,
+      ).active = true;
+      stateManager.switchCurrentProject(
+        stateManager.getUiState().editingProjectId,
+      );
       renderProjects(stateManager.getProjects());
       saveState();
       renderTodos();
@@ -147,7 +142,7 @@ function handleRenameProjectButton() {
     if (e.target.matches(SELECTORS.RENAME_PROJECT_BUTTON)) {
       const container = e.target.closest("div").parentElement;
       const project = container.querySelector("span");
-      uiState.editingProjectId = project.dataset.id;
+      stateManager.getUiState().editingProjectId = project.dataset.id;
       promptManager.promptProjectName({ renaming: true });
       stateManager.disableButtons();
     }
@@ -162,11 +157,11 @@ function handleRenameProject() {
       const projectName = Object.fromEntries(data);
       killPrompt(e);
       stateManager.renameProject(
-        uiState.editingProjectId,
+        stateManager.getUiState().editingProjectId,
         projectName.project_name,
       );
       renderProjects(stateManager.getProjects());
-      uiState.editingProjectId = undefined;
+      stateManager.getUiState().editingProjectId = undefined;
       saveState();
     }
   });
@@ -177,10 +172,11 @@ function handleDeleteButton() {
     if (e.target.matches(SELECTORS.DELETE_PROJECT_BUTTON)) {
       const container = e.target.closest("div").parentElement;
       const project = container.querySelector("span");
-      uiState.editingProjectId = project.dataset.id;
-      stateManager.deleteProject(uiState.editingProjectId);
+      stateManager.getUiState().editingProjectId = project.dataset.id;
+      stateManager.deleteProject(stateManager.getUiState().editingProjectId);
       if (
-        stateManager.getCurrentProjectId() === uiState.editingProjectId &&
+        stateManager.getCurrentProjectId() ===
+          stateManager.getUiState().editingProjectId &&
         stateManager.getProjects().indexOf(stateManager.getCurrentProject()) !==
           stateManager.getProjects().length - 1
       ) {
@@ -188,7 +184,8 @@ function handleDeleteButton() {
           stateManager.getProjects().indexOf(stateManager.getCurrentProject()),
         );
       } else if (
-        stateManager.getCurrentProjectId() === uiState.editingProjectId
+        stateManager.getCurrentProjectId() ===
+        stateManager.getUiState().editingProjectId
       ) {
         stateManager.makeLastProjectActive();
       }
@@ -213,7 +210,8 @@ function handleDeleteTodoButton() {
 function handleEditTodo() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(".edit-todo-btn")) {
-      uiState.editingTodoId = e.target.closest("div.todo-item").dataset.id;
+      stateManager.getUiState().editingTodoId =
+        e.target.closest("div.todo-item").dataset.id;
       promptManager.promptTodoForm({ editing: true });
       stateManager.disableButtons();
     }
@@ -224,10 +222,7 @@ function handleCheckbox() {
   document.addEventListener("click", (e) => {
     if (e.target.matches(".checkbox")) {
       const id = e.target.closest("div.todo-item").dataset.id;
-      const projectId = stateManager.getCurrentProjectId();
-      const projects = stateManager.getProjects();
-      const project = projects.find((obj) => obj.id === projectId);
-      const todo = project.todos.find((todo) => todo.id === id);
+      const todo = stateManager.findTodoById(id);
       stateManager.toggleTodo(todo);
       renderTodos();
       saveState();
@@ -236,7 +231,7 @@ function handleCheckbox() {
 }
 
 export function initApp() {
-  handleCreateAndTodoButton();
+  handleCreateAndEditTodoButton();
   handleNewTodoButton();
   handleNewProjectButton();
   handleCreateProjectButton();

@@ -3,6 +3,25 @@ export const state = JSON.parse(localStorage.getItem("state")) || {
   projects: [],
 };
 
+const uiState = {
+  editingProjectId: null,
+  editingTodoId: null,
+};
+
+export function getUiState() {
+  return uiState;
+}
+
+export function findProjectById(id) {
+  const project = state.projects.find(p => p.id === id);
+  return project;
+}
+
+export function findTodoById(id) {
+  const todo = getCurrentProject().todos.find(t => t.id === id);
+  return todo;
+}
+
 export function getCurrentProjectId() {
   return state.currentProjectId;
 }
@@ -140,9 +159,4 @@ export function disableButtons() {
 export function enableButtons() {
   const buttons = document.querySelectorAll("button");
   buttons.forEach((btn) => (btn.disabled = false));
-}
-
-export function fetchData(id) {
-  if (!id) return;
-  return getTodo(id);
 }
