@@ -16,6 +16,19 @@ export function getProjects() {
   return state.projects;
 }
 
+export function getCurrentProject() {
+  const project = state.projects.find(
+    (obj) => obj.id === state.currentProjectId,
+  );
+  return project;
+}
+
+export function getTodo(id) {
+  const project = getCurrentProject();
+  const todo = project.todos.find((todo) => todo.id === id);
+  return todo;
+}
+
 export function addProject(project) {
   if (!project) return;
   state.projects.push(project);
@@ -117,4 +130,9 @@ export function disableButtons() {
 export function enableButtons() {
   const buttons = document.querySelectorAll("button");
   buttons.forEach((btn) => (btn.disabled = false));
+}
+
+export function fetchData(id) {
+  if (!id) return;
+  return getTodo(id);
 }

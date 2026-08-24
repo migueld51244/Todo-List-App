@@ -25,7 +25,7 @@ const SELECTORS = {
   DELETE_TODO_BUTTON: ".delete-todo-btn",
 };
 
-const uiState = {
+export const uiState = {
   editingProjectId: null,
   editingTodoId: null,
 };

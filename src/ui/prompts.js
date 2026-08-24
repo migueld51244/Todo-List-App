@@ -1,15 +1,23 @@
+import { uiState } from "../modules/controller.js";
+import { fetchData, getCurrentProject, getProjects } from "../modules/state.js";
 import { createEl } from "../modules/utils/domHelper.js";
 import { format } from "date-fns";
 
 export function promptProjectName({ renaming }) {
   let prompt;
   let promptTitle;
+  const promptInput = createEl("input", {
+    attrs: { name: "project_name", id: "name-input", required: "" },
+  });
   if (renaming) {
     prompt = createEl("form", { cls: "rename-project-prompt" });
     promptTitle = createEl("label", {
       text: "Enter new name",
       attrs: { for: "name-input" },
     });
+    promptInput.value = getProjects().find(
+      (p) => p.id === uiState.editingProjectId,
+    ).name;
   } else {
     prompt = createEl("form", { cls: "new-project-prompt" });
     promptTitle = createEl("label", {
@@ -17,9 +25,6 @@ export function promptProjectName({ renaming }) {
       attrs: { for: "name-input" },
     });
   }
-  const promptInput = createEl("input", {
-    attrs: { name: "project_name", id: "name-input", required: "" },
-  });
 
   const buttonsContainer = createEl("div", { cls: "buttons-container" });
   const cancelProjectBtn = createEl("button", {
@@ -136,10 +141,10 @@ export function promptTodoForm({ editing }) {
     text: "Create",
     attrs: { type: "submit" },
   });
-  if(editing) {
+  if (editing) {
     createTodoBtn.textContent = "Edit";
     createTodoBtn.classList.replace("create-todo-btn", "edit-todo-button");
-    promptTitle.textContent = "Editing todo"
+    promptTitle.textContent = "Editing todo";
   }
   buttonsContainer.append(cancelTodoBtn, createTodoBtn);
   prompt.append(promptTitle, frag, buttonsContainer);
