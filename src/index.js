@@ -1,8 +1,6 @@
 import { initApp } from "./modules/controller.js";
 import { getProjects } from "./modules/state.js";
-import { renderProjects } from "./modules/ui/renderProjects.js";
-import { renderTodos } from "./modules/ui/renderTodos.js";
+import { renderAll } from "./modules/ui/render.js";
 
 initApp();
-renderProjects(getProjects());
-renderTodos();
+renderAll(getProjects());

@@ -2,7 +2,8 @@ import { format } from "date-fns";
 import { SELECTORS, killPrompt } from "../controller.js";
 import * as stateManager from "../state.js";
 import * as promptManager from "../ui/prompts.js";
-import { renderTodos } from "../ui/renderTodos.js";
+import { renderAll } from "../ui/render.js";
+import { getProjects } from "../state.js";
 import { createTodo } from "../todos.js";
 import { saveState } from "../localStorage.js";
 import { disableButtons } from "../utils/dom.js";
@@ -38,8 +39,8 @@ function handleCreateAndEditTodoButton() {
           todoData.notes,
         ),
       );
+      renderAll(getProjects());
       saveState(stateManager.state);
-      renderTodos();
     }
     if (e.target.matches(SELECTORS.EDIT_TODO_FORM)) {
       e.preventDefault();
@@ -52,7 +53,7 @@ function handleCreateAndEditTodoButton() {
       );
       stateManager.editTodo(todo, data);
       stateManager.getUiState().editingTodoId = null;
-      renderTodos();
+      renderAll(getProjects());
       saveState(stateManager.state);
     }
   });
@@ -63,7 +64,7 @@ function handleDeleteTodoButton() {
     if (e.target.matches(SELECTORS.DELETE_TODO_BUTTON)) {
       const container = e.target.closest("div.todo-item");
       stateManager.deleteTodo(container.dataset.id);
-      renderTodos();
+      renderAll(getProjects());
       saveState(stateManager.state);
     }
   });
@@ -86,7 +87,7 @@ function handleCheckbox() {
       const id = e.target.closest("div.todo-item").dataset.id;
       const todo = stateManager.findTodoById(id);
       stateManager.toggleTodo(todo);
-      renderTodos();
+      renderAll(getProjects());
       saveState(stateManager.state);
     }
   });

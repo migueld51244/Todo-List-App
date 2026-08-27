@@ -1,11 +1,41 @@
 import { createEl } from "../utils/dom.js";
 import { getCurrentProjectId, getProjects } from "../state.js";
 
-export function renderTodos() {
+export function renderAll(projects) {
+  const projectsArea = document.querySelector(".projects");
+  projectsArea.innerHTML = "";
+  projects.forEach((project) => {
+    const projectContainer = createEl("div", { cls: "project-item" });
+
+    projectContainer.setAttribute("data-id", project.id);
+
+    const projectItem = createEl("span", {
+      cls: `project-name ${project.id === getCurrentProjectId() ? "active" : ""}`,
+      text: project.name,
+    });
+
+    const actionButtons = createEl("div", { cls: "project-action-btns" });
+
+    const renameButton = createEl("button", {
+      cls: "rename-project-btn",
+      text: "Rename",
+    });
+
+    const deleteButton = createEl("button", {
+      cls: "delete-project-btn",
+      text: "Delete",
+    });
+
+    actionButtons.append(renameButton, deleteButton);
+    projectContainer.append(projectItem, actionButtons);
+    projectsArea.append(projectContainer);
+  });
+
+  /* Render Todos */
+
   const todosArea = document.querySelector(".todo-area");
   todosArea.innerHTML = "";
   const id = getCurrentProjectId();
-  const projects = getProjects();
   const activeProject = projects.find((p) => p.id === id);
   if (!activeProject) return;
   const todos = activeProject.todos;

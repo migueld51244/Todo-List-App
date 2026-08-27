@@ -2,8 +2,7 @@ import * as promptManager from "../ui/prompts.js";
 import { SELECTORS } from "../controller.js";
 import { createProject } from "../projects.js";
 import * as stateManager from "../state.js";
-import { renderProjects } from "../ui/renderProjects.js";
-import { renderTodos } from "../ui/renderTodos.js";
+import { renderAll } from "../ui/render.js";
 import { disableButtons } from "../utils/dom.js";
 import { killPrompt } from "../controller.js";
 import { saveState } from "../localStorage.js";
@@ -27,8 +26,7 @@ function handleCreateProjectButton() {
       stateManager.addProject(createProject(projectName.project_name));
       stateManager.makeLastProjectActive();
       saveState(stateManager.state);
-      renderProjects(stateManager.getProjects());
-      renderTodos();
+      renderAll(stateManager.getProjects());
     }
   });
 }
@@ -39,8 +37,7 @@ function handleSwitchProject() {
       const id = e.target.closest("div").dataset.id;
       stateManager.selectProject(id);
       saveState(stateManager.state);
-      renderProjects(stateManager.getProjects());
-      renderTodos();
+      renderAll(stateManager.getProjects());
     }
   });
 }
@@ -67,8 +64,8 @@ function handleRenameProject() {
         stateManager.getUiState().editingProjectId,
         projectName.project_name,
       );
-        saveState(stateManager.state);
-      renderProjects(stateManager.getProjects());
+      saveState(stateManager.state);
+      renderAll(stateManager.getProjects());
     }
   });
 }
@@ -79,8 +76,7 @@ function handleDeleteButton() {
       const container = e.target.closest("div").parentElement;
       stateManager.deleteProject(container.dataset.id);
       saveState(stateManager.state);
-      renderProjects(stateManager.getProjects());
-      renderTodos();
+      renderAll(stateManager.getProjects());
     }
   });
 }
