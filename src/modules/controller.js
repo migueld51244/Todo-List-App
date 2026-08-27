@@ -167,4 +167,5 @@ function handleCancelButtons() {
 
 export function initApp() {
   registerHandlers("click", clickHandlers);
+  registerHandlers("submit", submitHandlers);
 }
