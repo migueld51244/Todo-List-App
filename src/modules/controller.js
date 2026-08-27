@@ -74,11 +74,14 @@ const clickHandlers = {
     renderAll(getProjects());
     saveState(stateManager.state);
   },
-  [EDIT_TODO_BTN](e) {
+  [SELECTORS.EDIT_TODO_BTN](e) {
     stateManager.getUiState().editingTodoId =
       e.target.closest("div.todo-item").dataset.id;
     promptManager.promptTodoForm({ editing: true });
     disableButtons();
+  },
+  [SELECTORS.CANCEL_BUTTON](e) {
+    killPrompt(e);
   },
 };
 
@@ -155,14 +158,6 @@ export function killPrompt(e) {
     prompt.remove();
     enableButtons();
   }
-}
-
-function handleCancelButtons() {
-  document.addEventListener("click", (e) => {
-    if (e.target.matches(SELECTORS.CANCEL_BUTTON)) {
-      killPrompt(e);
-    }
-  });
 }
 
 export function initApp() {
