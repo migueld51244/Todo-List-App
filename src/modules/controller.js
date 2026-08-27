@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import { getProjects } from "./state.js";
 import { createTodo } from "./todos.js";
 import { enableButtons, disableButtons } from "./utils/dom.js";
+let appInitialized = false;
 
 export const SELECTORS = {
   MAIN: "main",
@@ -30,24 +31,24 @@ export const SELECTORS = {
 };
 
 const clickHandlers = {
-  [SELECTORS.NEW_TODO_BTN]() {
+  [SELECTORS.NEW_PROJECT_BTN]() {
     promptManager.promptProjectName({ renaming: false });
     disableButtons();
   },
-  [SELECTORS.PROJECT_NAME](event) {
-    const id = event.target.closest("div").dataset.id;
+  [SELECTORS.PROJECT_NAME](e) {
+    const id = e.target.closest("div").dataset.id;
     stateManager.selectProject(id);
     saveState(stateManager.state);
     renderAll(stateManager.getProjects());
   },
-  [SELECTORS.RENAME_PROJECT_BUTTON](event) {
-    const container = event.target.closest("div").parentElement;
+  [SELECTORS.RENAME_PROJECT_BUTTON](e) {
+    const container = e.target.closest("div").parentElement;
     stateManager.getUiState().editingProjectId = container.dataset.id;
     promptManager.promptProjectName({ renaming: true });
     disableButtons();
   },
-  [SELECTORS.DELETE_PROJECT_BUTTON](event) {
-    const container = event.target.closest("div").parentElement;
+  [SELECTORS.DELETE_PROJECT_BUTTON](e) {
+    const container = e.target.closest("div").parentElement;
     stateManager.deleteProject(container.dataset.id);
     saveState(stateManager.state);
     renderAll(stateManager.getProjects());
@@ -86,11 +87,11 @@ const clickHandlers = {
 };
 
 const submitHandlers = {
-  [SELECTORS.NEW_PROJECT_FORM](event) {
-    event.preventDefault();
+  [SELECTORS.NEW_PROJECT_FORM](e) {
+    e.preventDefault();
     const formData = new FormData(e.target);
     const projectName = Object.fromEntries(formData);
-    killPrompt(event);
+    killPrompt(e);
     stateManager.addProject(createProject(projectName.project_name));
     stateManager.makeLastProjectActive();
     saveState(stateManager.state);
@@ -161,6 +162,9 @@ export function killPrompt(e) {
 }
 
 export function initApp() {
+  if (appInitialized) return;
+
   registerHandlers("click", clickHandlers);
   registerHandlers("submit", submitHandlers);
+  appInitialized = true;
 }
