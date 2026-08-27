@@ -1,7 +1,7 @@
 import { createEl } from "../utils/dom.js";
-import { getCurrentProjectId, getProjects } from "../state.js";
+import { getCurrentProjectId } from "../state.js";
 
-export function renderAll(projects) {
+function renderProjects(projects) {
   const projectsArea = document.querySelector(".projects");
   projectsArea.innerHTML = "";
   projects.forEach((project) => {
@@ -30,9 +30,9 @@ export function renderAll(projects) {
     projectContainer.append(projectItem, actionButtons);
     projectsArea.append(projectContainer);
   });
+}
 
-  /* Render Todos */
-
+function renderTodos(projects) {
   const todosArea = document.querySelector(".todo-area");
   todosArea.innerHTML = "";
   const id = getCurrentProjectId();
@@ -82,4 +82,9 @@ export function renderAll(projects) {
     fragment.append(todoContainer);
   });
   todosArea.append(fragment);
+}
+
+export function renderAll(projects) {
+  renderProjects(projects);
+  renderTodos(projects);
 }
