@@ -64,7 +64,10 @@ function renderTodos(projects) {
     const todoPriority = createEl("p", { text: `${todo.priority}` });
     const todoDate = createEl("p", { text: `${todo.date}` });
     const todoNotes = createEl("p", { text: `${todo.notes}` });
-    const checkbox = createEl("div", { cls: "checkbox" });
+    const checkbox = createEl("button", {
+      cls: "checkbox",
+      attrs: { type: "button" },
+    });
     todoContainer.append(
       checkbox,
       todoName,
@@ -75,7 +78,7 @@ function renderTodos(projects) {
       buttons,
     );
     if (!todo.active) {
-      todoContainer.classList.add("crossed");
+      todoContainer.classList.toggle("crossed");
       checkbox.textContent = "✔";
       editBtn.disabled = true;
     }
