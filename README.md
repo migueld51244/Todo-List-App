@@ -1,4 +1,4 @@
-# Todo-List-App
+# Todo-List-App(Outdated REAMDE!)
 
 A feature-rich, modular todo list application built with vanilla JavaScript and Webpack. Organize your tasks by projects with persistent local storage.
 
