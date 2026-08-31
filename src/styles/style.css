@@ -1,3 +1,15 @@
+:root {
+  /* Ocean Blue Theme Variables */
+  --bg-main: rgb(12, 11, 11);
+  --bg-prompt: #1e293b;
+  --text-main: white;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-disabled: #1e3a8a; /* Darker, muted blue for disabled states */
+  --border-subtle: #334155; /* Soft slate for borders instead of stark colors */
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -5,28 +17,28 @@
 }
 
 body {
-  color: white;
+  color: var(--text-main);
   font-family: "Lexend", sans-serif;
 }
 
 button {
   font-family: inherit;
+  transition: all 0.2s ease;
 }
 
 .container {
-  background-color: rgb(12, 11, 11);
+  background-color: var(--bg-main);
   height: 100vh;
   display: grid;
   grid-template-columns: 1fr 3.5fr;
 }
 
 .sidebar {
-  border-right: 3px solid rgba(213, 28, 28, 0.765);
+  border-right: 2px solid var(--border-subtle);
 }
 
 .sidebar h1 {
   text-align: center;
-  padding: auto;
   margin: 2rem;
 }
 
@@ -42,8 +54,13 @@ button {
   cursor: pointer;
 }
 
+.sidebar span:not(.title):hover {
+  color: var(--accent-hover);
+}
+
 .active {
-  color: red;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 /* Sidebar Buttons */
@@ -54,33 +71,50 @@ button {
   margin-bottom: 2rem;
 }
 
-/* New Project Prompt */
+.action-buttons button {
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  padding: 0.5vw 1vw;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.action-buttons button:hover {
+  background: var(--accent);
+  color: var(--text-main);
+}
+
+/* Prompts (New Project, Rename, etc.) */
 .new-project-prompt,
 .rename-project-prompt,
 .new-todo-prompt,
 .edit-todo-prompt {
-  background-color: rgba(193, 193, 233, 0.615);
-  border-radius: 5px;
+  background-color: var(--bg-prompt);
+  border-radius: 8px;
   padding: 2rem;
   display: flex;
-  gap: 0.7rem;
+  gap: 1rem;
   flex-direction: column;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Adds depth */
 }
 
 .new-project-prompt p {
   text-align: center;
   font-size: 1.2rem;
   font-weight: 400;
-  color: rgb(192, 13, 13);
+  color: var(--accent);
 }
 
 .buttons-container {
   display: flex;
-  gap: 0.3rem;
+  gap: 0.5rem;
+  justify-content: flex-end;
 }
 
 /* Project Items */
@@ -91,42 +125,93 @@ button {
   padding: 1rem;
 }
 
-.project-name {
-  padding: auto;
-}
-
 .project-action-btns {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.5rem;
 }
 
+/* Todos */
 .todo-item {
-  border: 1px solid red;
-  margin: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  margin: 0.5rem 1rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: rgba(30, 41, 59, 0.3); /* Slight background to make them pop */
 }
 
-.checkbox {
-  width: 1rem;
-  height: 1rem;
-  margin: 1rem;
-  border: 1px solid white;
-  padding: 0.2rem;
-  color: rgb(221, 57, 57);
+.todo-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-grow: 1; /* Pushes buttons to the right */
+}
+
+.todo-action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.todo-action-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--accent);
+  background-color: transparent;
+  color: var(--accent);
   cursor: pointer;
-  padding: 0.4rem;
+}
+
+.todo-action-buttons button:disabled {
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+
+.todo-action-buttons button:not(:disabled):hover {
+  transform: translateY(-2px);
+  background-color: var(--accent);
+  color: var(--text-main);
+}
+
+.todo-action-buttons button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+/* Checkbox */
+.checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.2rem;
+  border: 2px solid var(--border-subtle);
+  border-radius: 4px;
+  color: var(--accent);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.checkbox:hover {
+  border-color: var(--accent);
 }
 
 .checkbox:active {
-  transform: translate(0, 2px);
-  background-color: white;
+  transform: translateY(2px);
 }
 
-.crossed > p {
+/* Crossed out state */
+.crossed p {
   text-decoration: line-through;
-  color: grey;
+  color: var(--text-muted);
+}
+
+.crossed .checkbox {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-main);
 }
