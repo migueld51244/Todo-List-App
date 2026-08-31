@@ -59,26 +59,22 @@ function renderTodos(projects) {
       cls: "todo-item",
     });
     todoContainer.dataset.id = todo.id;
-    const todoName = createEl("p", { text: `${todo.name}` });
-    const todoDesc = createEl("p", { text: `${todo.description}` });
-    const todoPriority = createEl("p", { text: `${todo.priority}` });
-    const todoDate = createEl("p", { text: `${todo.date}` });
-    const todoNotes = createEl("p", { text: `${todo.notes}` });
+    const todoName = createEl("p", { text: `Name: ${todo.name}` });
+    const todoDesc = createEl("p", {
+      text: `Description: ${todo.description}`,
+    });
+    const todoPriority = createEl("p", { text: `Priority: ${todo.priority}` });
+    const todoDate = createEl("p", { text: `Due date: ${todo.date}` });
+    const todoNotes = createEl("p", { text: `Notes: ${todo.notes}` });
     const checkbox = createEl("button", {
       cls: "checkbox",
       attrs: { type: "button" },
     });
-    todoContainer.append(
-      checkbox,
-      todoName,
-      todoDesc,
-      todoPriority,
-      todoDate,
-      todoNotes,
-      buttons,
-    );
+    const todoDetails = createEl("div", { cls: "todo-details" });
+    todoDetails.append(todoName, todoDesc, todoNotes, todoDate, todoPriority);
+    todoContainer.append(checkbox, todoDetails, buttons);
     if (!todo.active) {
-      todoContainer.classList.toggle("crossed");
+      todoDetails.classList.toggle("crossed");
       checkbox.textContent = "✔";
       editBtn.disabled = true;
     }
