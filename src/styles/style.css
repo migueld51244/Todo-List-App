@@ -26,6 +26,10 @@ button {
   transition: all 0.2s ease;
 }
 
+button:disabled {
+  cursor: not-allowed !important;
+}
+
 .container {
   background-color: var(--bg-main);
   height: 100vh;
@@ -81,7 +85,7 @@ button {
   cursor: pointer;
 }
 
-.action-buttons button:hover {
+.action-buttons button:not(:disabled):hover {
   background: var(--accent);
   color: var(--text-main);
 }
@@ -201,7 +205,7 @@ button {
   transition: all 0.2s ease;
 }
 
-.checkbox:hover {
+.checkbox:not(:disabled):hover {
   border-color: var(--accent);
 }
 
@@ -231,8 +235,8 @@ button {
   border-radius: 4px;
 }
 
-.rename-project-btn:hover,
-.delete-project-btn:hover {
+.rename-project-btn:not(:disabled):hover,
+.delete-project-btn:not(:disabled):hover {
   color: var(--text-main);
   background-color: var(--accent-hover);
 }
@@ -251,7 +255,8 @@ form input {
   padding: 0.2rem;
 }
 
-.edit-todo-prompt input, .new-todo-prompt input {
+.edit-todo-prompt input,
+.new-todo-prompt input {
   margin-left: 2px;
 }
 
