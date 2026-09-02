@@ -63,7 +63,9 @@ function renderTodos(projects) {
     const todoDesc = createEl("p", {
       text: `Description: ${todo.description}`,
     });
-    const todoPriority = createEl("p", { text: `Priority: ${todo.priority}` });
+    const todoPriority = createEl("p", {
+      text: `Priority: ${todo.priority.charAt(0).toUpperCase() + todo.priority.slice(1)}`,
+    });
     const todoDate = createEl("p", { text: `Due date: ${todo.date}` });
     const todoNotes = createEl("p", { text: `Notes: ${todo.notes}` });
     const checkbox = createEl("button", {

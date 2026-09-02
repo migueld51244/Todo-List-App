@@ -263,3 +263,10 @@ form input {
 input[type="radio"] {
   cursor: pointer;
 }
+
+form > p {
+  text-align: center;
+  font-size: 1.2vw;
+  font-weight: 700;
+  color: var(--accent)
+}
