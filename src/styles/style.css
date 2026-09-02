@@ -141,7 +141,12 @@ button {
   display: flex;
   align-items: center;
   gap: 2rem;
-  background-color: rgba(30, 41, 59, 0.3); /* Slight background to make them pop */
+  background-color: rgba(
+    30,
+    41,
+    59,
+    0.3
+  ); /* Slight background to make them pop */
 }
 
 .todo-details {
@@ -214,4 +219,20 @@ button {
   background-color: var(--accent);
   border-color: var(--accent);
   color: var(--text-main);
+}
+
+.rename-project-btn,
+.delete-project-btn {
+  color: var(--accent);
+  background-color: var(--bg-main);
+  cursor: pointer;
+  border: 2px solid var(--accent-hover);
+  padding: 0.3vw 0.7vw;
+  border-radius: 4px;
+}
+
+.rename-project-btn:hover,
+.delete-project-btn:hover {
+  color: var(--text-main);
+  background-color: var(--accent-hover);
 }
