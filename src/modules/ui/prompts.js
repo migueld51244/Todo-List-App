@@ -73,7 +73,7 @@ const todoFormData = [
   },
   {
     name: "priority",
-    text: "Choose todo priority",
+    text: "Choose todo priority:",
     type: "radio",
     options: ["low", "medium", "urgent"],
     id: "todo-priority-input",
