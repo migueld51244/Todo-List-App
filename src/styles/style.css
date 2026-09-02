@@ -264,9 +264,10 @@ input[type="radio"] {
   cursor: pointer;
 }
 
-form > p {
+form > p,
+label[for="name-input"] {
   text-align: center;
-  font-size: 1.2vw;
+  font-size: 1vw;
   font-weight: 700;
   color: var(--accent);
 }
