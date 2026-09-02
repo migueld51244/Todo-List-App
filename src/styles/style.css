@@ -268,5 +268,17 @@ form > p {
   text-align: center;
   font-size: 1.2vw;
   font-weight: 700;
-  color: var(--accent)
+  color: var(--accent);
+}
+
+.low-p {
+  color: greenyellow;
+}
+
+.medium-p {
+  color: yellow;
+}
+
+.urgent-p {
+  color: red;
 }
