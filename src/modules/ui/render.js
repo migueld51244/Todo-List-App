@@ -78,6 +78,17 @@ function renderTodos(projects) {
       checkbox.textContent = "✔";
       editBtn.disabled = true;
     }
+    switch (todo.priority) {
+      case "low":
+        todoPriority.classList.add("low-p");
+        break;
+      case "medium":
+        todoPriority.classList.add("medium-p");
+        break;
+      case "urgent":
+        todoPriority.classList.add("urgent-p");
+        break;
+    }
     fragment.append(todoContainer);
   });
   todosArea.append(fragment);
