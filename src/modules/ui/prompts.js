@@ -96,7 +96,7 @@ export function promptTodoForm({ editing }) {
           cls: `${priority}-priority`,
         });
         const optionLabel = createEl("label", {
-          text: `${priority}`,
+          text: `${priority.charAt(0).toUpperCase() + priority.slice(1)}`,
           attrs: { for: `${priority}-priority` },
         });
         const option = createEl("input", {
