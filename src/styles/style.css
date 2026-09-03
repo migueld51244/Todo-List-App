@@ -6,8 +6,8 @@
   --text-muted: #64748b;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
-  --accent-disabled: #1e3a8a; /* Darker, muted blue for disabled states */
-  --border-subtle: #334155; /* Soft slate for borders instead of stark colors */
+  --accent-disabled: #1e3a8a;
+  --border-subtle: #334155;
 }
 
 * {
@@ -115,6 +115,28 @@ button:disabled {
   color: var(--accent);
 }
 
+form input {
+  outline: none;
+  padding: 0.2rem;
+}
+
+.edit-todo-prompt input,
+.new-todo-prompt input {
+  margin-left: 2px;
+}
+
+input[type="radio"] {
+  cursor: pointer;
+}
+
+form > p,
+label[for="name-input"] {
+  text-align: center;
+  font-size: (1rem, 1vw, 2rem);
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .buttons-container {
   display: flex;
   gap: 0.5rem;
@@ -145,49 +167,19 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 2rem;
-  background-color: rgba(
-    30,
-    41,
-    59,
-    0.3
-  ); /* Slight background to make them pop */
+  background-color: rgba(30, 41, 59, 0.3);
 }
 
 .todo-details {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  flex-grow: 1; /* Pushes buttons to the right */
+  flex-grow: 1;
 }
 
 .todo-action-buttons {
   display: flex;
   gap: 0.5rem;
-}
-
-.todo-action-buttons button {
-  padding: 0.5rem 1rem;
-  border-radius: 14px;
-  border: 1px solid var(--accent);
-  background-color: transparent;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.todo-action-buttons button:disabled {
-  color: var(--text-muted);
-  border-color: var(--border-subtle);
-  cursor: not-allowed;
-}
-
-.todo-action-buttons button:not(:disabled):hover {
-  transform: translateY(-2px);
-  background-color: var(--accent);
-  color: var(--text-main);
-}
-
-.todo-action-buttons button:not(:disabled):active {
-  transform: translateY(1px);
 }
 
 /* Checkbox */
@@ -225,6 +217,33 @@ button:disabled {
   color: var(--text-main);
 }
 
+/* Buttons */
+
+.todo-action-buttons button {
+  padding: 0.5rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--accent);
+  background-color: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-action-buttons button:disabled {
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+}
+
+.todo-action-buttons button:not(:disabled):hover {
+  transform: translateY(-2px);
+  background-color: var(--accent);
+  color: var(--text-main);
+}
+
+.todo-action-buttons button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
 .rename-project-btn,
 .delete-project-btn {
   color: var(--accent);
@@ -250,28 +269,7 @@ form button {
   cursor: pointer;
 }
 
-form input {
-  outline: none;
-  padding: 0.2rem;
-}
-
-.edit-todo-prompt input,
-.new-todo-prompt input {
-  margin-left: 2px;
-}
-
-input[type="radio"] {
-  cursor: pointer;
-}
-
-form > p,
-label[for="name-input"] {
-  text-align: center;
-  font-size: (1rem, 1vw, 2rem);
-  font-weight: 700;
-  color: var(--accent);
-}
-
+/* Priority todo styling */
 .low-p {
   color: greenyellow;
 }
