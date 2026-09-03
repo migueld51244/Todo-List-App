@@ -1,4 +1,4 @@
-# Todo-List-App(Outdated REAMDE!)
+# Todo-List-App
 
 A feature-rich, modular todo list application built with vanilla JavaScript and Webpack. Organize your tasks by projects with persistent local storage.
 
@@ -133,10 +133,11 @@ Works in all modern browsers that support:
 - [ ] Due date reminders/notifications
 - [ ] Task categories and tags
 - [ ] Dark mode toggle
-- [ ] Export/import todos
 - [ ] Recurring tasks
 - [ ] Accessibility improvements (ARIA labels, keyboard navigation)
 
-## License
+## Contributing
+Feel free to fork this repo and improve it!
 
-ISC
+## Lesson Link
+This project was part of The Odin Project Curricullum [Project: Todo List](https://www.theodinproject.com/lessons/node-path-javascript-todo-list)
